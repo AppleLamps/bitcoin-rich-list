@@ -3,17 +3,21 @@
 import argparse, concurrent.futures as cf, datetime as dt, hashlib, json, re, subprocess, threading, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-HOSTS=['https://mempool.space/api/','https://blockstream.info/api/','https://btcscan.org/api/']
+HOSTS=['https://mempool.space/api/','https://btcscan.org/api/','https://mempool.emzy.de/api/','https://mempool.bitaroo.net/api/','https://blockstream.info/api/']
 LOCK=[threading.Lock() for _ in HOSTS]; NEXT=[0.0]*len(HOSTS)
 stamp=lambda:dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
 def get(path,i0,plain=False):
- for k in range(8):
+ for k in range(15):
   i=(i0+k)%len(HOSTS)
   with LOCK[i]:
    delay=max(0,NEXT[i]-time.monotonic())
-   if delay<9:
-    time.sleep(delay); NEXT[i]=time.monotonic()+.50
-   else: continue
+   if delay<=2:
+    time.sleep(delay); NEXT[i]=time.monotonic()+.75
+   else:
+    # If all mirrors asked us to wait, sleep instead of burning retries.
+    earliest=min(NEXT)-time.monotonic()
+    if earliest>0:time.sleep(min(earliest,8))
+    continue
   p=subprocess.run(['curl','-sSL','--max-time','14','-w','\n%{http_code}',HOSTS[i]+path],capture_output=True,text=True)
   if p.returncode:continue
   data,status=p.stdout.rsplit('\n',1)
@@ -80,7 +84,7 @@ def main():
  cache.mkdir(exist_ok=True,parents=True)
  path=ROOT/'docs'/'snapshot.json'; d=json.loads(path.read_text());a=[r['address'] for r in d['addresses']]
  res={}; errors={}
- with cf.ThreadPoolExecutor(max_workers=12) as ex:
+ with cf.ThreadPoolExecutor(max_workers=8) as ex:
   fut={ex.submit(analyze,k,cache,previous,stable_height):k for k in a}
   for n,f in enumerate(cf.as_completed(fut),1):
    k=fut[f]
