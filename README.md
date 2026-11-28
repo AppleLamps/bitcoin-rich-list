@@ -1,18 +1,22 @@
 # Bitcoin Rich List
 
-A responsive, static top-100 Bitcoin address ranking. It shows confirmed balances, a timestamped USD estimate, address provenance, direct explorer links, and CSV/JSON exports. It is an address ranking, not a ranking of people or grouped wallets.
+A searchable ledger of 100 Bitcoin addresses with confirmed balances, spend history, and direct transaction links. Rankings are by address, not by person or consolidated wallet.
 
-## Run or publish
+## Use the site
 
-Open `docs/index.html` directly, or serve the `docs` directory with `python3 -m http.server --directory docs`. On GitHub Pages select **Deploy from a branch** and choose **main /docs**.
+Open `docs/index.html` locally or visit the GitHub Pages site. It works without network access after download, except for optional explorer links. CSV and JSON exports carry exact satoshi values, confirmed receipt/spend counts, and the last received/spent transaction IDs and UTC block timestamps.
 
-## Refresh the snapshot
+## Update the snapshot
 
 ```sh
 python3 refresh.py
+python3 activity.py
 python3 build.py
 ```
 
-The refresh unions ChainQuery, CoinLore, and SoChain candidates, queries each public address using Mempool.space (Blockstream and BTCScan as fallbacks), recomputes exact confirmed satoshi balances, ranks the result and records the observed tip range. It intentionally does not replace the checked-in snapshot if queries fail. These address indexes seed coverage; the project does not enumerate every Bitcoin UTXO. A changing tip means the figures are not an atomic single-block view. Optional labels are ChainQuery attributions, not statements about beneficial ownership. Price is the concurrent Mempool.space USD quote.
+- `refresh.py` unions candidates from ChainQuery, CoinLore, and SoChain, recomputes address balances from Esplora endpoints and records the observation window. It does not enumerate all Bitcoin UTXOs.
+- `activity.py` checks the ranked addresses' confirmed output counts and scans newest-first confirmed histories until it has found the most recent receipt and spend. An address with no confirmed spent output is labeled “Never spent”. A receipt and a spend can come from the same transaction. Timestamps are from the associated blocks, in UTC.
+- For an activity-only refresh, use `python3 activity.py /tmp/rich-list-activity-YYYY-MM-DD` with a new cache directory and run `build.py`. Reuse the same directory only to resume the same check. The ranking balance snapshot and activity check are separately timestamped.
+- `build.py` validates the ranking and activity fields, creates the CSV, and embeds the JSON and CSV into the standalone site.
 
-All generated files are committed under `docs/`; no build service, credentials, or tracking scripts are needed.
+GitHub Pages serves **main /docs**. No build server, custom service credentials, or trackers are required. Published labels are source attributions, not proof of beneficial ownership.

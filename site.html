@@ -2,95 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101419"><meta name="description" content="A verified snapshot of the 100 largest Bitcoin address balances. Search addresses, inspect confirmed balances and download the dataset.">
-<title>Bitcoin Rich List · Top 100 Addresses</title>
+<meta name="theme-color" content="#f7f6f2">
+<meta name="description" content="A searchable ledger of the 100 largest Bitcoin addresses with confirmed balances, last receipts and last spends.">
+<title>Bitcoin Rich List</title>
 <style>
-:root{color-scheme:dark;--bg:#101419;--panel:#171d24;--panel2:#1a222b;--line:#303a45;--fg:#f1f3f5;--muted:#aab5c2;--orange:#ffad63;--ink:#16120e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*,*::before,*::after{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);line-height:1.5;font-variant-numeric:tabular-nums}
-a{color:var(--orange);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.wrap{max-width:1150px;padding:0 28px;margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:19px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:10px;align-items:center;font-weight:720;letter-spacing:-.015em}.mark{color:var(--ink);background:var(--orange);font-size:1.12rem;border-radius:9px;display:grid;place-items:center;width:32px;height:32px;font-weight:800}.nav a{font-size:.84rem;text-decoration:none;color:var(--muted)}.overline{color:var(--orange);text-transform:uppercase;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;font-weight:700}
-.hero{padding:49px 0 23px;display:grid;grid-template-columns:1.35fr 1fr;align-items:end;gap:36px}.hero h1{margin:.14em 0 .19em;font-size:clamp(2.85rem,7.4vw,5.75rem);line-height:.96;letter-spacing:-.072em;font-weight:755;max-width:8ch}.hero p{color:var(--muted);font-size:1.05rem;max-width:460px;margin:16px 0}.snapshot{display:flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.85rem}.dot{width:7px;height:7px;background:var(--orange);border-radius:50%;flex:none}
-.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 20px 19px}.chart h2{font-size:.95rem;margin:0 0 3px}.chart-sub{color:var(--muted);font-size:.76rem}.bars{display:grid;gap:9px;margin-top:13px}.bar{display:grid;grid-template-columns:4.5ch 1fr 10ch;align-items:center;gap:8px;font: .77rem var(--mono)}.bar>span:last-child{text-align:right}.track{height:8px;border-radius:3px;background:#2b343e;overflow:hidden}.track i{display:block;height:100%;background:var(--orange);border-radius:3px}
-.metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;margin:10px 0 35px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}.metric{padding:16px 20px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric-top,.metric-sub{font-size:.77rem;color:var(--muted)}.metric-value{font-size:clamp(1.2rem,3.6vw,2rem);font-family:var(--mono);letter-spacing:-.062em;font-weight:650;line-height:1.15;margin:.22em 0}.metric-value small{font-size:.48em;letter-spacing:0;color:var(--orange)}
-.board{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}.top{padding:19px 20px 13px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.head h2{font-size:1.3rem;margin:0;letter-spacing:-.035em}.exports{display:flex;gap:8px}.pill,.copy{min-height:38px;padding:7px 11px;display:inline-flex;align-items:center;justify-content:center;color:var(--fg);border:1px solid var(--line);border-radius:8px;background:var(--panel2);text-decoration:none;font-size:.77rem}.pill:hover,.copy:hover{border-color:var(--muted)}.tools{display:grid;grid-template-columns:minmax(130px,1fr) minmax(130px,170px) auto;align-items:end;gap:10px;margin-top:14px}.field{display:grid;gap:4px;font-size:.75rem;color:var(--muted)}input,select{width:100%;min-width:0;min-height:42px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.9rem}input::placeholder{color:#9da8b3}.switch{display:flex}.switch button{min-height:42px;padding:8px 13px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-weight:650;font-size:.8rem}.switch button:first-child{border-radius:8px 0 0 8px}.switch button:last-child{border-radius:0 8px 8px 0;border-left:0}.switch [aria-pressed="true"]{background:var(--orange);color:var(--ink);border-color:var(--orange)}
-#result{font-size:.77rem;color:var(--muted);margin:12px 0 0}
-.table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}.table thead{background:var(--panel2)}.table th,.table td{padding:12px 12px;border-top:1px solid var(--line)}.table th:first-child,.table td:first-child{padding-left:20px}.table th:last-child,.table td:last-child{padding-right:20px}.table th{color:var(--muted);font-size:.73rem;letter-spacing:.05em;text-transform:uppercase}.table td{font-size:.9rem}.table tbody tr:hover{background:#202932}.rank{width:7.5%;color:var(--orange);font: .9rem var(--mono)}.balance{width:21%;text-align:right}.cell-balance{font-family:var(--mono);font-weight:650;white-space:nowrap}.type{width:9%;color:var(--muted)}.actions{width:65px;text-align:right}.address-link{font: .85rem var(--mono);color:var(--fg);text-decoration:none;display:block;overflow-wrap:anywhere}.address-link:hover{color:var(--orange);text-decoration:underline}.label{display:block;font-size:.75rem;color:var(--muted);margin-top:4px}.copy{min-height:32px;padding:3px 8px}.empty{color:var(--muted);padding:26px 20px}.footer-board{display:flex;justify-content:center;padding:13px;border-top:1px solid var(--line)}#more{min-height:44px;padding-inline:21px}.methods{margin:24px 0 30px;padding:15px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.86rem}.methods summary{cursor:pointer;color:var(--fg);font-weight:650}.methods p{max-width:78ch}.foot{color:var(--muted);border-top:1px solid var(--line);padding:15px 0 26px;font-size:.76rem}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 16px;background:var(--orange);color:var(--ink);border-radius:9px;font-size:.82rem;pointer-events:none;z-index:2}.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-[hidden]{display:none!important}
-@media(max-width:800px){.hero{gap:20px}.table th,.table td{padding-inline:8px}.rank{width:9%}.type{width:11%}.balance{width:24%}.metric{padding:13px 13px}}
-@media(max-width:620px){.wrap{padding:0 14px}.nav{padding-block:11px}.hero{grid-template-columns:1fr;padding-top:27px;gap:12px}.hero h1{font-size:clamp(2.9rem,11.7vw,4.3rem);max-width:none}.hero p{font-size:.93rem;margin:10px 0 13px}.snapshot{font-size:.76rem}.chart{padding:11px 13px}.bars{gap:6px;margin-top:8px}.metrics{grid-template-columns:1fr 1fr;margin-bottom:18px}.metric:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.metric:nth-child(2){border-left:0}.metric{padding:10px 12px}.metric-value{font-size:1.38rem}.top{padding:13px}.tools{grid-template-columns:minmax(0,1fr) auto;gap:8px}.field:first-child{grid-column:1/-1}input,select{font-size:16px}.table,.table tbody{display:block}.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.table tbody tr{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;row-gap:6px;padding:12px 13px;border-top:1px solid var(--line)}.table td,.table td:first-child,.table td:last-child{width:auto;border:0;padding:0;min-width:0}.rank-cell{grid-column:1;grid-row:1}.address-cell{grid-column:1/-1;grid-row:2}.cell-balance{grid-row:1;grid-column:3;text-align:right}.type-cell{grid-row:1;grid-column:2;align-self:center;color:var(--muted);font-size:.76rem!important}.action-cell{grid-row:3;grid-column:1/-1;justify-self:end}.copy{min-height:42px;min-width:64px}.address-link{font-size:.79rem;line-height:1.4}.methods{margin-top:15px;padding:12px 13px}}
+:root{color-scheme:light;--paper:#f7f6f2;--ink:#191b19;--muted:#53584f;--border:#d3d5cd;--rule:#282b25;--accent:#a34412;--tint:#eeeee7;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}strong{font-weight:650}.wrap{width:min(100% - 60px,1192px);margin:auto}
+nav.mast{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule);gap:10px}.brand{font-size:.78rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase}.symbol{color:var(--accent);font-size:1.12rem;margin-right:.28rem;vertical-align:-.03em}.mast a{font-size:.82rem}
+.intro{padding:33px 0 23px}.intro h1{font:normal clamp(3.1rem,7.2vw,6.1rem)/.96 Georgia,"Times New Roman",serif;letter-spacing:-.062em;margin:0 0 12px}.intro p{max-width:57ch;margin:0;color:var(--muted);font-size:1rem}
+.figures{display:grid;grid-template-columns:1.2fr 1.05fr 1fr;border-block:1px solid var(--border);margin:0 0 26px}.figure{padding:12px 12px 12px 0;min-width:0}.figure+.figure{padding-left:18px;border-left:1px solid var(--border)}.figure span{color:var(--muted);font-size:.75rem;display:block}.figure b{display:block;font:650 clamp(1.1rem,2.5vw,1.65rem)/1.28 var(--mono);letter-spacing:-.055em;margin-block:2px}.figure b small{font:600 .65em var(--sans);letter-spacing:0}
+.section-top{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}.section-top h2{margin:0;font:normal 1.8rem/1.15 Georgia,serif;letter-spacing:-.032em}.exports{display:flex;gap:12px;font-size:.82rem;font-weight:600}.exports a{padding-block:8px}
+.tools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(135px,0.48fr) minmax(135px,.48fr) auto;gap:10px;align-items:end;margin:12px 0 9px}.field{display:grid;gap:4px;font-size:.75rem;font-weight:650}.control,input,select{min-height:42px;border:1px solid #aeb1a8;border-radius:3px;background:transparent;padding:6px 10px;min-width:0}.field input,.field select{width:100%;font-size:.91rem;font-weight:400}.switch{display:flex;border:1px solid #aeb1a8;border-radius:3px;align-self:end}.switch button{border:0;min-height:40px;padding:6px 12px;background:transparent;font-size:.82rem;font-weight:650}.switch [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.summary{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;color:var(--muted);font-size:.74rem;margin:0 0 9px}.summary p{margin:0}.summary time{white-space:nowrap}
+.table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}.table th{border-block:1px solid var(--rule);font-size:.76rem;color:var(--muted);font-weight:700;padding:9px 8px;vertical-align:bottom}.table td{padding:13px 8px;border-bottom:1px solid var(--border);vertical-align:top}.table th:first-child,.table td:first-child{padding-left:0}.table th:last-child,.table td:last-child{padding-right:0}.table tbody tr:hover{background:#efefe9}.rank-col{width:5.5%}.balance-col{width:17.5%;text-align:right}.date-col{width:13%}.action-col{width:7%}.addr{font: .82rem/1.4 var(--mono);overflow-wrap:anywhere}.row-note{display:block;margin-top:3px;color:var(--muted);font-size:.72rem}.balance{font:650 .87rem/1.55 var(--mono);text-align:right;white-space:nowrap}.dates{font-size:.82rem;white-space:nowrap}.never{font-weight:650;color:var(--ink)}.copy{border:1px solid #aaada4;border-radius:3px;background:transparent;font-size:.72rem;padding:3px 7px;min-width:49px;min-height:34px}.copy:hover,.control:hover{background:var(--tint)}.rank-cell{font: .9rem/1.45 var(--mono);color:var(--muted)}.mobile-key{display:none}
+#empty{margin:0;padding:30px 0;text-align:center;border-bottom:1px solid var(--border);color:var(--muted)}.pagination{display:flex;align-items:center;justify-content:center;gap:13px;margin:13px 0 26px}.pagination button[disabled]{opacity:.45;cursor:default}.pagination span{min-width:85px;text-align:center;font-size:.8rem}
+.notes{margin:25px 0 28px;padding:13px 0;border-block:1px solid var(--border);font-size:.86rem;color:var(--muted)}.notes summary{cursor:pointer;font-weight:650;color:var(--ink)}.notes p{max-width:81ch}.footer{font-size:.77rem;color:var(--muted);padding-bottom:24px;display:flex;justify-content:space-between;gap:10px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 15px;background:var(--ink);color:var(--paper);border-radius:3px;font-size:.84rem;box-shadow:0 2px 10px #0003}.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:920px){.wrap{width:calc(100% - 36px)}.date-col{width:14.3%}.balance-col{width:18%}.action-col{width:8%}.table th,.table td{padding-inline:6px}}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}.intro{padding:26px 0 20px}.intro h1{font-size:clamp(2.85rem,10vw,4.5rem)}.intro p{font-size:.91rem}.figures{grid-template-columns:1fr 1fr;margin-bottom:18px}.figure:first-child{grid-column:1/-1;border-bottom:1px solid var(--border)}.figure:nth-child(2){padding-left:0;border-left:0}.figure b{font-size:1.18rem}.figure{padding-block:9px}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}.field:first-child{grid-column:1/-1}.field input,.field select{font-size:16px}.field select{padding-inline:5px}.switch button{padding-inline:7px}.summary{font-size:.71rem}.table,.table tbody{display:block}.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.table tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;padding:12px 0;border-top:1px solid var(--border)}.table tbody tr:first-child{border-top-color:var(--rule)}.table tbody tr:last-child{border-bottom:1px solid var(--border)}.table td,.table td:first-child,.table td:last-child{padding:0;border:0;min-width:0}.table tbody tr>td:nth-child(1){grid-column:1;grid-row:1}.table tbody tr>td:nth-child(2){grid-column:1/-1;grid-row:2}.table tbody tr>td:nth-child(3){grid-column:3;grid-row:1}.table tbody tr>td:nth-child(4){grid-column:1/3;grid-row:3}.table tbody tr>td:nth-child(5){grid-column:3;grid-row:3}.table tbody tr>td:nth-child(6){grid-column:3;grid-row:2;justify-self:end}.addr{max-width:calc(100% - 64px);display:block;line-height:1.35}.row-note{max-width:calc(100% - 64px)}.mobile-key{display:block;font-size:.7rem;color:var(--muted);font-weight:650}.copy{min-height:40px}.dates{align-self:start}.balance{font-size:.92rem}.footer{flex-wrap:wrap}}
 </style>
 </head>
 <body><div class="wrap">
-<header class="nav"><div class="brand"><span class="mark" aria-hidden="true">₿</span> Bitcoin Rich List</div><a href="#method">Methodology ↓</a></header>
+<nav class="mast" aria-label="Site links"><span class="brand"><span class="symbol" aria-hidden="true">₿</span> Bitcoin mainnet</span><a href="#method">Methodology</a></nav>
 <main>
-<section class="hero" aria-labelledby="title"><div><div class="overline">Bitcoin mainnet / address rankings</div><h1 id="title">Bitcoin Rich List</h1><p>The 100 largest address balances in this snapshot. Search an address, compare holdings, or verify the balance on-chain.</p><div class="snapshot"><span class="dot" aria-hidden="true"></span><time id="stamp"></time></div></div>
-<aside class="chart" aria-labelledby="chart-title"><h2 id="chart-title">The five largest addresses</h2><div class="chart-sub">Confirmed balance, in BTC</div><div class="bars" id="bars"></div></aside></section>
-<section class="metrics" aria-label="Snapshot at a glance">
-<div class="metric"><div class="metric-top">Total across the top 100</div><div class="metric-value"><span id="total"></span> <small>BTC</small></div><div class="metric-sub" id="total-usd"></div></div>
-<div class="metric"><div class="metric-top">Largest address</div><div class="metric-value"><span id="max"></span> <small>BTC</small></div><div class="metric-sub" id="max-percent"></div></div>
-<div class="metric"><div class="metric-top">No. 100 balance</div><div class="metric-value"><span id="min"></span> <small>BTC</small></div><div class="metric-sub" id="height"></div></div></section>
-<section class="board" aria-labelledby="ranking"><div class="top"><div class="head"><h2 id="ranking">Address rankings</h2><div class="exports"><a class="pill" href="bitcoin-rich-list.csv" id="csv" download>↓ CSV</a><a class="pill" href="snapshot.json" id="json" download>↓ JSON</a></div></div>
-<div class="tools"><label class="field" for="search">Find an address or label<input type="search" id="search" placeholder="Search the top 100" autocomplete="off" spellcheck="false"></label><label class="field" for="filter">Address type<select id="filter"><option value="">All types</option><option>Legacy</option><option>P2SH</option><option>SegWit</option><option>Taproot</option></select></label><div class="switch" role="group" aria-label="Balance units"><button id="btc" aria-pressed="true">BTC</button><button id="usd" aria-pressed="false">USD</button></div></div>
-<p id="result" aria-live="polite"></p></div>
-<table class="table" aria-label="Top 100 Bitcoin addresses"><thead><tr><th class="rank" scope="col">Rank</th><th scope="col">Bitcoin address</th><th class="type" scope="col">Type</th><th class="balance" scope="col" id="bal-head">Balance (BTC)</th><th class="actions" scope="col"><span class="vh">Copy</span></th></tr></thead><tbody id="rows"></tbody></table>
-<div id="empty" class="empty" hidden>No addresses match your filters.</div><noscript><p class="empty">JavaScript is off. Use the CSV or JSON links to see the ranked snapshot.</p></noscript><div class="footer-board" id="pages"><button class="pill" id="more">Show 25 more</button></div></section>
-<details class="methods" id="method"><summary>How this list is built</summary>
-<p>Candidate addresses come from <a href="https://chainquery.com/lists/rich-list">ChainQuery</a>, <a href="https://www.coinlore.com/coin/bitcoin/richlist/100">CoinLore</a> and <a href="https://sochain.com/btc/rich-list">SoChain</a>. The ranking recomputes confirmed balances using Esplora address statistics from Mempool.space, with Blockstream or BTCScan as fallbacks: confirmed outputs received minus confirmed outputs spent. The values exclude the mempool. This is a verified ranking of the source candidates, not an independent enumeration of every Bitcoin UTXO.</p>
-<p>Balances were sampled over the recorded update window, not atomically at a single block. <span id="tips"></span> USD values use the Mempool.space price snapshot of <span id="price-time"></span>. Rows are exact to the satoshi in the downloadable data.</p>
-<p>An address is not a person, and an exchange address can hold funds for many customers. Optional labels are attributed to ChainQuery and may change; the list does not combine multiple addresses under a wallet or owner.</p>
-</details></main>
-<footer class="foot">Bitcoin Rich List · Confirmed address balances · <a href="https://mempool.space/docs/api/rest">Explorer API</a></footer>
+<header class="intro"><h1>Bitcoin Rich List</h1><p>Top 100 Bitcoin addresses by confirmed balance, with on-chain receipts and spends.</p></header>
+<section class="figures" aria-label="Ledger totals">
+<div class="figure"><span>Combined balance</span><b><span id="total" style="display:inline;color:inherit;font:inherit"></span> <small>BTC</small></b><span id="total-usd"></span></div>
+<div class="figure"><span>Never spent</span><b id="unspent-count"></b><span>Addresses with no confirmed spend</span></div>
+<div class="figure"><span>Smallest ranked balance</span><b id="min"></b><span>Address ranked #100</span></div>
+</section>
+<section aria-labelledby="rank-heading">
+<div class="section-top"><h2 id="rank-heading" tabindex="-1">Address ledger</h2><div class="exports"><a id="csv" href="bitcoin-rich-list.csv" download>CSV ↓</a><a id="json" href="snapshot.json" download>JSON ↓</a></div></div>
+<div class="tools"><label class="field" for="search">Search<input type="search" id="search" placeholder="Address, label, type, or rank" autocomplete="off" spellcheck="false"></label>
+<label class="field" for="filter">Spend history<select id="filter"><option value="">All addresses</option><option value="never">Never spent</option><option value="spent">Has spent</option></select></label>
+<label class="field" for="sort">Sort by<select id="sort"><option value="rank">Balance rank</option><option value="received">Last received</option><option value="spent">Last spent</option></select></label>
+<div class="switch" role="group" aria-label="Balance units"><button id="btc" aria-pressed="true">BTC</button><button id="usd" aria-pressed="false">USD</button></div></div>
+<div class="summary"><p id="result" aria-live="polite"></p><p>Balances <time id="stamp"></time> · Activity <time id="activity-stamp"></time> · UTC</p></div>
+<table class="table" role="table" aria-labelledby="rank-heading">
+<thead role="rowgroup"><tr role="row"><th class="rank-col" scope="col">Rank</th><th scope="col">Address</th><th class="balance-col" scope="col" id="bal-head">Balance (BTC)</th><th class="date-col" scope="col">Last received</th><th class="date-col" scope="col">Last spent</th><th class="action-col" scope="col"><span class="vh">Copy address</span></th></tr></thead>
+<tbody id="rows" role="rowgroup"></tbody></table>
+<div id="empty" hidden>No addresses match. <button class="control" id="reset">Clear filters</button></div>
+<noscript><p>JavaScript is off. Download CSV or JSON to see all 100 ranks and their activity.</p></noscript>
+<div class="pagination" id="pagination" aria-label="Pages"><button class="control" id="prev">← Previous</button><span id="page"></span><button class="control" id="next">Next →</button></div>
+</section>
+<details class="notes" id="method"><summary>How the balances and dates are measured</summary>
+<p>The published balance snapshot ranks confirmed satoshis in a pool of <strong id="candidates"></strong> candidate addresses from <a href="https://chainquery.com/lists/rich-list">ChainQuery</a>, <a href="https://www.coinlore.com/coin/bitcoin/richlist/100">CoinLore</a> and <a href="https://sochain.com/btc/rich-list">SoChain</a>. It is not an enumeration of all Bitcoin UTXOs. Labels are ChainQuery attributions, not proof of ownership. An address is not a person.</p>
+<p><strong>Last received</strong> is the newest confirmed transaction with an output paying the address. <strong>Last spent</strong> is the newest confirmed transaction spending an output from it. An address can receive and spend in the same transaction. <strong>Never spent</strong> means no confirmed output from that address has been spent; it does not identify an owner or imply that the coins are lost.</p>
+<p>Dates use the associated block’s UTC timestamp. The date links open the transactions. The activity scan excludes mempool transactions and is separate from the balance snapshot. USD uses the price fixed at <span id="price-time"></span>. Exact satoshis, UTC times, block heights and transaction IDs are in the data exports.</p></details>
+</main><footer class="footer"><span>Bitcoin Rich List · Confirmed activity only</span><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
 <div class="toast" id="toast" role="status" hidden></div></div>
 <script type="application/json" id="snapshot">%%DATA%%</script>
+<script type="application/json" id="csv-inline">%%CSV%%</script>
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("snapshot").textContent);
 const el=id=>document.getElementById(id);
-const integer=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+const whole=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
 const btc=new Intl.NumberFormat("en-US",{maximumFractionDigits:8});
 const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
 const compact=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2});
-const utc=new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"});
-const fmtDate=s=>utc.format(new Date(s))+" UTC";
-const txt=(id,s)=>el(id).textContent=s;
+const day=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
+const moment=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"});
+const formatDay=s=>day.format(new Date(s));
+const text=(id,s)=>el(id).textContent=s;
 function node(tag,s,klass){const x=document.createElement(tag);if(s!==undefined)x.textContent=s;if(klass)x.className=klass;return x;}
-const toBTC=s=>btc.format(s/1e8);
-const toUSD=s=>usd.format(s/1e8*data.price_usd);
-txt("stamp","Snapshot · "+fmtDate(data.snapshot_utc)); el("stamp").dateTime=data.snapshot_utc;
-txt("total",integer.format(data.total_sats/1e8)); txt("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd)+" at snapshot price");
-txt("max",integer.format(data.addresses[0].balance_sats/1e8)); txt("max-percent",(100*data.addresses[0].balance_sats/data.total_sats).toFixed(1)+"% of top-100 balance");
-txt("min",integer.format(data.addresses.at(-1).balance_sats/1e8)); txt("height","Observed tip "+integer.format(data.observed_tip_end));
-txt("tips",integer.format(data.candidates_checked)+" candidate addresses checked; observed tip "+integer.format(data.observed_tip_start)+(data.observed_tip_start===data.observed_tip_end?"":"–"+integer.format(data.observed_tip_end))+".");
-txt("price-time",fmtDate(data.price_utc));
-for(const row of data.addresses.slice(0,5)){const b=node("div",undefined,"bar"),t=node("span",undefined,"track"),v=node("i");t.setAttribute("aria-hidden","true");v.style.width=100*row.balance_sats/data.addresses[0].balance_sats+"%";t.append(v);b.append(node("span","#"+row.rank),t,node("span",integer.format(row.balance_sats/1e8)));el("bars").append(b);}
-let display=25,unit="btc",timer;
-function toast(s){el("toast").hidden=false;txt("toast",s);clearTimeout(timer);timer=setTimeout(()=>el("toast").hidden=true,2100);}
-async function copy(s){try{await navigator.clipboard.writeText(s);toast("Address copied");}catch{const t=node("textarea",s);t.value=s;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();toast(ok?"Address copied":"Press and hold the address to copy it");}}
-function render(){
- const q=el("search").value.trim().toLowerCase(),f=el("filter").value;
- const matches=data.addresses.filter(r=>(!f||r.address_type===f)&&(!q||[r.address,r.label||"",String(r.rank)].some(x=>x.toLowerCase().includes(q))));
- const view=matches.slice(0,display); const frag=document.createDocumentFragment();
- for(const r of view){const tr=node("tr"),address=node("td",undefined,"address-cell"),a=node("a",r.address,"address-link"),action=node("td",undefined,"action-cell"),b=node("button","Copy","copy");
- a.href="https://mempool.space/address/"+encodeURIComponent(r.address);a.target="_blank";a.rel="noopener noreferrer";a.title="Verify address on Mempool.space";
- address.append(a); if(r.label)address.append(node("span",r.label,"label"));
- const val=node("td",unit==="btc"?toBTC(r.balance_sats):toUSD(r.balance_sats),"balance cell-balance");val.title=unit==="btc"?toUSD(r.balance_sats):toBTC(r.balance_sats)+" BTC";
- b.setAttribute("aria-label","Copy address ranked "+r.rank);b.addEventListener("click",()=>copy(r.address));action.append(b);
- tr.append(node("td","#"+r.rank,"rank rank-cell"),address,node("td",r.address_type,"type type-cell"),val,action);frag.append(tr);
- }
- el("rows").replaceChildren(frag);el("empty").hidden=!!matches.length;el("pages").hidden=view.length>=matches.length;
- txt("result",matches.length?(view.length+" of "+matches.length+" address"+(matches.length===1?"":"es")):"0 addresses");
- txt("bal-head","Balance ("+unit.toUpperCase()+")");
+function aLink(text,href,cls){const a=node("a",text,cls);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function timeLink(value){const t=node("time",formatDay(value.utc));t.dateTime=value.utc;const a=aLink(undefined,"https://mempool.space/tx/"+value.txid);a.title=moment.format(new Date(value.utc))+" UTC · block "+whole.format(value.height);a.append(t);return a;}
+function dateText(id,utc){el(id).dateTime=utc;el(id).title=moment.format(new Date(utc))+" UTC";text(id,formatDay(utc));}
+text("total",whole.format(data.total_sats/1e8));text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
+text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / 100");text("min",whole.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");
+dateText("stamp",data.snapshot_utc);dateText("activity-stamp",data.activity_snapshot_utc);text("price-time",moment.format(new Date(data.price_utc))+" UTC");text("candidates",whole.format(data.candidates_checked));
+let page=1, unit="btc", timer;
+function toast(s){el("toast").hidden=false;text("toast",s);clearTimeout(timer);timer=setTimeout(()=>el("toast").hidden=true,2000);}
+async function copy(str){
+ try{await navigator.clipboard.writeText(str);toast("Address copied");}
+ catch{let t=node("textarea",str);t.value=str;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy")}finally{t.remove()}toast(ok?"Address copied":"Select the address to copy it");}
 }
-function reset(){display=25;render();}
-el("search").addEventListener("input",reset);el("filter").addEventListener("change",reset);el("more").addEventListener("click",()=>{display+=25;render();});
-for(const u of ["btc","usd"]){el(u).addEventListener("click",()=>{unit=u;el("btc").setAttribute("aria-pressed",u==="btc");el("usd").setAttribute("aria-pressed",u==="usd");render();});}
+function render(){
+ const q=el("search").value.trim().toLowerCase(),f=el("filter").value,s=el("sort").value;
+ const rnk=q.match(/^#?(\d{1,3})$/);const matches=data.addresses.filter(r=>(!f||(f==="spent")===r.ever_spent)&&(!q||(rnk?Number(rnk[1])===r.rank:[r.address,r.label||"",r.address_type].some(x=>x.toLowerCase().includes(q)))));
+ if(s!=="rank"){const key=s==="received"?"last_received":"last_spent";matches.sort((a,b)=>(b[key]?.height??-1)-(a[key]?.height??-1)||(b[key]?.utc??"").localeCompare(a[key]?.utc??"")||a.rank-b.rank);}
+ const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(page,pages);
+ const from=(page-1)*25,view=matches.slice(from,from+25),frag=document.createDocumentFragment();
+ for(const r of view){
+  const tr=node("tr");tr.setAttribute("role","row");
+  const address=node("td"),a=aLink(r.address,"https://mempool.space/address/"+encodeURIComponent(r.address),"addr");
+  address.append(a,node("span",[r.label,r.address_type].filter(Boolean).join(" · "),"row-note"));
+  const val=node("td",unit==="btc"?btc.format(r.balance_sats/1e8):usd.format(r.balance_sats/1e8*data.price_usd),"balance");
+  val.title=unit==="btc"?usd.format(r.balance_sats/1e8*data.price_usd):btc.format(r.balance_sats/1e8)+" BTC";
+  const received=node("td",undefined,"dates"),spent=node("td",undefined,"dates");
+  received.append(node("span","Last received","mobile-key"),timeLink(r.last_received));
+  spent.append(node("span","Last spent","mobile-key"),r.ever_spent?timeLink(r.last_spent):node("span","Never spent","never"));
+  const action=node("td"),b=node("button","Copy","copy");b.type="button";b.setAttribute("aria-label","Copy address ranked "+r.rank);b.addEventListener("click",()=>copy(r.address));action.append(b);
+  const cells=[node("td","#"+r.rank,"rank-cell"),address,val,received,spent,action];
+  cells.forEach(c=>c.setAttribute("role","cell"));tr.append(...cells);frag.append(tr);
+ }
+ el("rows").replaceChildren(frag);el("empty").hidden=matches.length!==0;el("pagination").hidden=pages<=1;
+ el("prev").disabled=page<=1;el("next").disabled=page>=pages;
+ text("page","Page "+page+" / "+pages);
+ text("result",view.length?(from+1)+(view.length>1?"–"+(from+view.length):"")+" of "+matches.length+" address"+(matches.length===1?"":"es"):"0 addresses");
+ text("bal-head","Balance ("+unit.toUpperCase()+")");
+}
+function reset(){page=1;render();}
+for(const id of ["search","filter","sort"]){el(id).addEventListener(id==="search"?"input":"change",reset);}
+el("reset").addEventListener("click",()=>{el("search").value="";el("filter").value="";el("sort").value="rank";reset();el("search").focus();});
+function go(delta){page+=delta;render();el("rank-heading").focus();el("rank-heading").scrollIntoView({block:"start"});}
+el("prev").addEventListener("click",()=>go(-1));el("next").addEventListener("click",()=>go(1));
+for(const u of ["btc","usd"]){el(u).addEventListener("click",()=>{unit=u;for(const j of ["btc","usd"])el(j).setAttribute("aria-pressed",String(u===j));render();});}
 if(location.protocol==="file:"){
- const fields=["rank","address","balance_sats","label","address_type","balance_source","balance_checked_utc"];
- const esc=v=>'"'+String(v??"").replaceAll('"','""')+'"';
- const csv=[fields.join(","),...data.addresses.map(x=>fields.map(k=>esc(x[k])).join(","))].join("\n");
- el("csv").href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));el("csv").download="bitcoin-rich-list.csv";
- el("json").href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));el("json").download="snapshot.json";
+ const csv=JSON.parse(el("csv-inline").textContent);
+ el("csv").href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ el("json").href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
 }
 render();
-</script></body></html>
+</script>
+</body></html>

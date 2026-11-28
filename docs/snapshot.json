@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "snapshot_utc": "2026-11-28T19:01:12+00:00",
   "started_utc": "2026-11-28T18:42:53+00:00",
   "observed_tip_start": 977968,
@@ -29,7 +29,23 @@
       "label": "Binance coldwallet",
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:25+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:25+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 5567,
+      "confirmed_outputs_spent": 451,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2"
+      },
+      "last_spent": {
+        "utc": "2023-01-07T06:15:34+00:00",
+        "height": 770774,
+        "txid": "aa0c3412dc6bb27412cb7eee0f70d1848a64af1de81fa5b1957ceeee44da7db4"
+      },
+      "activity_checked_utc": "2026-11-28T19:10:50+00:00",
+      "activity_source": "BlockCypher + Esplora",
+      "history_pages_checked": 10
     },
     {
       "rank": 2,
@@ -38,7 +54,23 @@
       "label": "Binance coldwallet",
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 623,
+      "confirmed_outputs_spent": 433,
+      "last_received": {
+        "utc": "2026-11-27T19:12:13+00:00",
+        "height": 977838,
+        "txid": "0ae07a315df338612148b67ee72a92073e0c434d2d7c076a5daba7bc00a4ba5e"
+      },
+      "last_spent": {
+        "utc": "2026-11-23T04:47:17+00:00",
+        "height": 977149,
+        "txid": "6f38076a34eddb2f028e0c036f15fbd4c2dc47ce3c8dd29ea1ae1fd5ec9f339d"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:43+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 3,
@@ -47,7 +79,23 @@
       "label": "Bitfinex (cold wallet, ChainQuery-attributed)",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 365,
+      "confirmed_outputs_spent": 296,
+      "last_received": {
+        "utc": "2026-11-13T14:38:51+00:00",
+        "height": 975686,
+        "txid": "7bd2577115d8c4340b6dfbf983167a1db2796f3d9673354d5d43125c71311dd7"
+      },
+      "last_spent": {
+        "utc": "2025-06-03T03:06:19+00:00",
+        "height": 899592,
+        "txid": "7910fdb3063ddd617eee659bfba1852f2e68be80e4e772590be3bcfe2ac944a4"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:41+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 3
     },
     {
       "rank": 4,
@@ -56,7 +104,23 @@
       "label": "Robinhood coldwallet",
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 666,
+      "confirmed_outputs_spent": 600,
+      "last_received": {
+        "utc": "2026-11-13T14:38:51+00:00",
+        "height": 975686,
+        "txid": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7"
+      },
+      "last_spent": {
+        "utc": "2026-05-05T15:02:43+00:00",
+        "height": 948042,
+        "txid": "7ba962a9cfd82f561f52be1234f2613ab9c276d6c9813c1e7ec474ba04e16fce"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:39+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 5,
@@ -65,7 +129,23 @@
       "label": "Tether (BTC reserves, ChainQuery-attributed)",
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 214,
+      "confirmed_outputs_spent": 204,
+      "last_received": {
+        "utc": "2026-11-13T14:38:51+00:00",
+        "height": 975686,
+        "txid": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7"
+      },
+      "last_spent": {
+        "utc": "2026-10-22T21:34:58+00:00",
+        "height": 972661,
+        "txid": "0d40719fc6e691249dd001eec18cfce3886d7986fbd6f66dfd88da8a276e1358"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:37+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 6,
@@ -74,7 +154,19 @@
       "label": "Bitfinex Hack Recovery",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 185,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:37+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 7,
@@ -83,7 +175,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 260,
+      "confirmed_outputs_spent": 242,
+      "last_received": {
+        "utc": "2026-11-21T18:27:46+00:00",
+        "height": 976934,
+        "txid": "9bdeac7fc581be6f3f91f8adcf59b47c25959f8327017a6f59dc7f6741b95345"
+      },
+      "last_spent": {
+        "utc": "2026-10-22T21:51:06+00:00",
+        "height": 972662,
+        "txid": "83da15ba7f9821edb483a3e20554bdc43ef948879aad214c5af6f1b4489e9a3b"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:40+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 8,
@@ -92,7 +200,23 @@
       "label": "Upbit (cold wallet)",
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 3755,
+      "confirmed_outputs_spent": 896,
+      "last_received": {
+        "utc": "2026-11-28T17:18:41+00:00",
+        "height": 977958,
+        "txid": "a779b877a4326a5afa14ec7c59fb06a8ac15d06f33912ea8540ce207be30f82b"
+      },
+      "last_spent": {
+        "utc": "2026-11-01T16:09:21+00:00",
+        "height": 974144,
+        "txid": "4f97d5fa9870228bd5d30008a16e6c88998f49fbd1f292db97df4ab20848efa6"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:35+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 17
     },
     {
       "rank": 9,
@@ -101,7 +225,19 @@
       "label": "MtGox Hack",
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 701,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:38+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 10,
@@ -110,7 +246,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 112,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-13T14:38:51+00:00",
+        "height": 975686,
+        "txid": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:37+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 11,
@@ -119,7 +267,19 @@
       "label": "SilkRoad FBI Confiscated",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 208,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-16T22:13:50+00:00",
+        "height": 976191,
+        "txid": "e8e61b6d96c9b05304f9baa943f16a19f99907dca447ed6dd539e665e125c5cb"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:40+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 12,
@@ -128,7 +288,23 @@
       "label": "Binance BTCB Reserve",
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 176,
+      "confirmed_outputs_spent": 59,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2"
+      },
+      "last_spent": {
+        "utc": "2026-10-29T06:16:44+00:00",
+        "height": 973654,
+        "txid": "54030597365730a8896913a02d78a5fe597b034cfb92f88c618e5f2a7b71e9bc"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:38+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 13,
@@ -137,7 +313,23 @@
       "label": "Kraken (unconfirmed)",
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 60,
+      "confirmed_outputs_spent": 4,
+      "last_received": {
+        "utc": "2026-11-21T22:44:16+00:00",
+        "height": 976957,
+        "txid": "0d9432594ae3a148fe577a041670d309eb133807e227d32a3c7d3d097f6d2897"
+      },
+      "last_spent": {
+        "utc": "2026-11-18T13:17:41+00:00",
+        "height": 976434,
+        "txid": "4d3d9b2be7d54a2b8efefa7ac3c312d15d5baaf59daef2d94f62e2f40cec5b83"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:42+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 14,
@@ -146,7 +338,23 @@
       "label": "OKEx",
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 750,
+      "confirmed_outputs_spent": 452,
+      "last_received": {
+        "utc": "2026-11-24T22:29:49+00:00",
+        "height": 977424,
+        "txid": "16bc74f11bf4747a8e1cbb0ae4d167f619763ba7b1ed037625329cdcb4e51e6c"
+      },
+      "last_spent": {
+        "utc": "2026-11-24T22:29:49+00:00",
+        "height": 977424,
+        "txid": "16bc74f11bf4747a8e1cbb0ae4d167f619763ba7b1ed037625329cdcb4e51e6c"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:43+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 15,
@@ -155,7 +363,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:22+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:22+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 269,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "3dd6acdddd50a8c3ddffba372591c2fe68d5ee9b3ad86a9c002687d2450f6fd1"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:42+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 16,
@@ -164,7 +384,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 173,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "3dd6acdddd50a8c3ddffba372591c2fe68d5ee9b3ad86a9c002687d2450f6fd1"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:42+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 17,
@@ -173,7 +405,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 128,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "3dd6acdddd50a8c3ddffba372591c2fe68d5ee9b3ad86a9c002687d2450f6fd1"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:43+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 18,
@@ -182,7 +426,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:33+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:33+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 2850,
+      "confirmed_outputs_spent": 2710,
+      "last_received": {
+        "utc": "2026-11-28T16:59:26+00:00",
+        "height": 977955,
+        "txid": "0e4751636ef3268329c8211d60b415141f0cf45f13181c11a549eeb922be6073"
+      },
+      "last_spent": {
+        "utc": "2026-11-15T09:36:38+00:00",
+        "height": 975938,
+        "txid": "578359cd47289f3717efa1f8ad8b17d22269e510543806de4606f2259b304637"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:53+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 6
     },
     {
       "rank": 19,
@@ -191,7 +451,23 @@
       "label": "Coincheck (unconfirmed)",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 3830,
+      "confirmed_outputs_spent": 3682,
+      "last_received": {
+        "utc": "2026-11-28T12:10:35+00:00",
+        "height": 977935,
+        "txid": "3d8840d25483529fe764c1753d0b7f562e2e415765e2950f9fb8295bc2ba7d93"
+      },
+      "last_spent": {
+        "utc": "2026-11-27T02:05:50+00:00",
+        "height": 977741,
+        "txid": "8f88d5824b7604f69a5f79b8be183f782a47d8bae9fcc6cd0d88072a14e9e623"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:45+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 20,
@@ -200,7 +476,23 @@
       "label": "Binance coldwallet",
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 224,
+      "confirmed_outputs_spent": 78,
+      "last_received": {
+        "utc": "2026-11-24T05:05:04+00:00",
+        "height": 977323,
+        "txid": "912c828d03b81b55d339c2ea134747820b2c01d409b2d3cf2db931b530099538"
+      },
+      "last_spent": {
+        "utc": "2026-10-06T07:11:51+00:00",
+        "height": 970146,
+        "txid": "c998260df7ace057ddc0f8484ac4dec89bc2ebf66e0bb1cc9826837ea2f1dc5f"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:52+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 21,
@@ -209,7 +501,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 126,
+      "confirmed_outputs_spent": 59,
+      "last_received": {
+        "utc": "2026-11-06T21:24:54+00:00",
+        "height": 974859,
+        "txid": "f9514dbd7029f6aa7042ab10a9d729b20556cb543acf5ee6a2c840068b36faab"
+      },
+      "last_spent": {
+        "utc": "2026-11-02T20:47:26+00:00",
+        "height": 974299,
+        "txid": "f847336b22119bc0aadc9af3201e83a7417c4f0e8b6ca7de755d1de17b1484a1"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:44+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 22,
@@ -218,7 +526,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:13+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:13+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 43,
+      "confirmed_outputs_spent": 8,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": {
+        "utc": "2026-01-20T16:13:06+00:00",
+        "height": 933108,
+        "txid": "943c6b35807b6e917efedca9d17f7590ad96792d7f598e398016f7193dc6839c"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:48+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 23,
@@ -227,7 +551,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:20+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:20+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 1225,
+      "confirmed_outputs_spent": 22,
+      "last_received": {
+        "utc": "2026-11-28T18:57:14+00:00",
+        "height": 977971,
+        "txid": "2e94ed022bd3250bf3789b43784ca38817b0c787a36a57faf6dcd930e8fb85c2"
+      },
+      "last_spent": {
+        "utc": "2026-08-04T07:23:48+00:00",
+        "height": 960978,
+        "txid": "ca8732735cc57cf98f096c283f3d60445c2f37ceeacb43bfe5d64c26bf2e2eeb"
+      },
+      "activity_checked_utc": "2026-11-28T19:10:20+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 49
     },
     {
       "rank": 24,
@@ -236,7 +576,23 @@
       "label": "Bybit (cold wallet, proof-of-reserves)",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 79,
+      "confirmed_outputs_spent": 27,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": {
+        "utc": "2026-04-30T02:28:12+00:00",
+        "height": 947230,
+        "txid": "9199ee9b995b72260f40a1cc039aabff4e3158f90be042063e06998d813de829"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:45+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 25,
@@ -245,7 +601,19 @@
       "label": "Binance coldwallet",
       "address_type": "P2SH",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 100,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-11T06:38:07+00:00",
+        "height": 975397,
+        "txid": "3dd6acdddd50a8c3ddffba372591c2fe68d5ee9b3ad86a9c002687d2450f6fd1"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:47+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 26,
@@ -254,7 +622,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 110,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-13T14:38:51+00:00",
+        "height": 975686,
+        "txid": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:46+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 27,
@@ -263,7 +643,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:40+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:40+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 46,
+      "confirmed_outputs_spent": 28,
+      "last_received": {
+        "utc": "2026-11-26T16:32:32+00:00",
+        "height": 977696,
+        "txid": "0eb4e7dd6f8151f460955307e733fb88fe1f945299d5333f4f297fbf076313ad"
+      },
+      "last_spent": {
+        "utc": "2026-11-12T13:17:34+00:00",
+        "height": 975555,
+        "txid": "7233d4f062a9ff40192be034be7df4411cc3fa29a9b8df026c907f77e4e03d55"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:53+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 28,
@@ -272,7 +668,23 @@
       "label": "Binance Pool",
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:35+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:35+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 4854,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-28T00:23:06+00:00",
+        "height": 977872,
+        "txid": "6f06bc8af2b6b3aba9624e89409743f1f9a4029cff0bae49e6fa37bede10d61c"
+      },
+      "last_spent": {
+        "utc": "2020-07-20T02:53:29+00:00",
+        "height": 639966,
+        "txid": "66c517759fa9e18aceb47c7fed59d3be411c861f976633bebaeb081a708a5574"
+      },
+      "activity_checked_utc": "2026-11-28T19:10:51+00:00",
+      "activity_source": "BlockCypher + Esplora",
+      "history_pages_checked": 10
     },
     {
       "rank": 29,
@@ -281,7 +693,23 @@
       "label": "Deribit (Coinbase Prime Custody, unconfirmed)",
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 367,
+      "confirmed_outputs_spent": 366,
+      "last_received": {
+        "utc": "2026-11-27T08:42:31+00:00",
+        "height": 977780,
+        "txid": "06fd0abd6b278be47583356bfa26916d8d35ccd52b573e1d10976247cd82f167"
+      },
+      "last_spent": {
+        "utc": "2026-11-27T08:42:31+00:00",
+        "height": 977780,
+        "txid": "06fd0abd6b278be47583356bfa26916d8d35ccd52b573e1d10976247cd82f167"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:50+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 30,
@@ -290,7 +718,19 @@
       "label": "Binance coldwallet",
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 100,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-16T11:35:33+00:00",
+        "height": 976118,
+        "txid": "59b431e2df443e8c2e665e07bb85d6ba594ef1d122dd7132807b3e59ca3cc427"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:50+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 31,
@@ -299,7 +739,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:20+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:20+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 273,
+      "confirmed_outputs_spent": 4,
+      "last_received": {
+        "utc": "2026-11-23T13:45:01+00:00",
+        "height": 977210,
+        "txid": "a0a3bae753e23f9f18112a8a701cdaad46ffe43eb732fc591e6ef30ea1b75a0e"
+      },
+      "last_spent": {
+        "utc": "2010-07-24T23:35:23+00:00",
+        "height": 70071,
+        "txid": "134f4f74abb354c7e402004e0c4e01c1aa85b10632e5ac26209cb4d695a4a2b8"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:40+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 11
     },
     {
       "rank": 32,
@@ -308,7 +764,23 @@
       "label": "Bitfinex (cold wallet, unconfirmed)",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 37,
+      "confirmed_outputs_spent": 34,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": {
+        "utc": "2026-10-22T21:59:17+00:00",
+        "height": 972663,
+        "txid": "f051fd7127e181d37dbe7a92bc1f086c9cc61eef973ccedc03d40ee7a2bc7fbb"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:52+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 33,
@@ -317,7 +789,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 40,
+      "confirmed_outputs_spent": 20,
+      "last_received": {
+        "utc": "2026-11-18T07:58:21+00:00",
+        "height": 976402,
+        "txid": "7e564fdb7e820f9e80a43edb238356acef60a406f76a22a47160eeab9e928cc5"
+      },
+      "last_spent": {
+        "utc": "2026-11-18T07:58:21+00:00",
+        "height": 976402,
+        "txid": "7e564fdb7e820f9e80a43edb238356acef60a406f76a22a47160eeab9e928cc5"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:04+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 34,
@@ -326,7 +814,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 230,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:53+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 35,
@@ -335,7 +835,19 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 8,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-23T19:46:25+00:00",
+        "height": 977260,
+        "txid": "1ca10ffe61c9cc3a98582b183a2cb5dd13dea19725ec702976a4cf45c99cafbf"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:54+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 36,
@@ -344,7 +856,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 59,
+      "confirmed_outputs_spent": 3,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": {
+        "utc": "2026-01-07T16:03:54+00:00",
+        "height": 931290,
+        "txid": "72a479c4330c49ba04a804916992e7781b30f5f7b0a039d90421234fe91952d8"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:00+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 2
     },
     {
       "rank": 37,
@@ -353,7 +881,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 441,
+      "confirmed_outputs_spent": 421,
+      "last_received": {
+        "utc": "2026-11-27T00:10:09+00:00",
+        "height": 977731,
+        "txid": "9574faa5539eee8dad7c5d370e0abfd52798b6f5d5b5a5050ebde6ea8c04b4b9"
+      },
+      "last_spent": {
+        "utc": "2026-11-15T14:49:42+00:00",
+        "height": 975973,
+        "txid": "3ddc5210c9d2ecae885bceab14e4cdf8a9669dfbe14d52d58b6a25fe206c8bf5"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:56+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 38,
@@ -362,7 +906,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 40,
+      "confirmed_outputs_spent": 23,
+      "last_received": {
+        "utc": "2026-11-11T04:32:14+00:00",
+        "height": 975389,
+        "txid": "fbe24ef27191c64a51b154421e139b6be179ebc4d4dbc20ae300ea9b993d6808"
+      },
+      "last_spent": {
+        "utc": "2026-10-30T08:35:57+00:00",
+        "height": 973795,
+        "txid": "4603d5992c1057c154a2951da5392c9e33b4c473bd6c28e5deaf5acc5eb5beb9"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:57+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 39,
@@ -371,7 +931,23 @@
       "label": "Crypto.com coldwallet",
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 113595,
+      "confirmed_outputs_spent": 107052,
+      "last_received": {
+        "utc": "2026-11-28T18:44:31+00:00",
+        "height": 977970,
+        "txid": "813132bc7ecf9503fbb140c39c759a662de8ec1b12144dd86c94128a9d1f0a6e"
+      },
+      "last_spent": {
+        "utc": "2026-11-28T01:39:26+00:00",
+        "height": 977879,
+        "txid": "d52f0e605c8cbc56a18ff09d0d495ba3e42afd3e67bcef9e2be356a2b6c19b7c"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:02+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 3
     },
     {
       "rank": 40,
@@ -380,7 +956,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 9,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:07:56+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 41,
@@ -389,7 +977,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 104,
+      "confirmed_outputs_spent": 4,
+      "last_received": {
+        "utc": "2026-10-30T00:08:04+00:00",
+        "height": 973753,
+        "txid": "c632ebd9d9a35530311624a4a0c2f991ccffc2f80ddd8ec69c63dd5d15310b10"
+      },
+      "last_spent": {
+        "utc": "2026-02-18T07:42:21+00:00",
+        "height": 937194,
+        "txid": "0e4e11e42254270f475fb80df660891387f3173eadfefb687782eabf86192875"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:58+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 42,
@@ -398,7 +1002,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:33+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:33+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 10359,
+      "confirmed_outputs_spent": 10286,
+      "last_received": {
+        "utc": "2026-11-28T14:52:40+00:00",
+        "height": 977948,
+        "txid": "8e90d111efc748cfe3409327867ed55eb038422c3c4db347f1b09ede6b85fe73"
+      },
+      "last_spent": {
+        "utc": "2026-11-28T02:16:01+00:00",
+        "height": 977882,
+        "txid": "1ffc706878eed8e09f9f627a92e7a14bd9a3fee99cf8bb6c0e16c1f7028d13be"
+      },
+      "activity_checked_utc": "2026-11-28T19:07:59+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 43,
@@ -407,7 +1027,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 141,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-10-27T11:55:56+00:00",
+        "height": 973390,
+        "txid": "64a951b231bb123fca3a043e3f0c25247422e2fc411e139559f9cf5f5053ab2f"
+      },
+      "last_spent": {
+        "utc": "2017-03-28T14:04:55+00:00",
+        "height": 459341,
+        "txid": "6e2d3a3c760b5526c1c85464fd61164412969b10092856970bcf3357973a9617"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:30+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 6
     },
     {
       "rank": 44,
@@ -416,7 +1052,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 170,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:02+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 45,
@@ -425,7 +1073,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 140,
+      "confirmed_outputs_spent": 130,
+      "last_received": {
+        "utc": "2026-11-24T15:16:03+00:00",
+        "height": 977381,
+        "txid": "ca2a039154bb0c8ab9a0765b9c6192f08d8293ae690185ca11c55c737d835749"
+      },
+      "last_spent": {
+        "utc": "2026-11-24T15:16:03+00:00",
+        "height": 977381,
+        "txid": "ca2a039154bb0c8ab9a0765b9c6192f08d8293ae690185ca11c55c737d835749"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:04+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 46,
@@ -434,7 +1098,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 91,
+      "confirmed_outputs_spent": 90,
+      "last_received": {
+        "utc": "2026-11-25T19:12:23+00:00",
+        "height": 977556,
+        "txid": "37e3854cd79ac2edc527a0b2bf27223f318063da076d1b1affebefed9c5d8d17"
+      },
+      "last_spent": {
+        "utc": "2026-11-25T19:12:23+00:00",
+        "height": 977556,
+        "txid": "37e3854cd79ac2edc527a0b2bf27223f318063da076d1b1affebefed9c5d8d17"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:04+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 47,
@@ -443,7 +1123,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:35+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:35+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 25648,
+      "confirmed_outputs_spent": 24988,
+      "last_received": {
+        "utc": "2026-11-28T18:57:14+00:00",
+        "height": 977971,
+        "txid": "63eb58b70157dbad2543680e59e9243f42b30f00b38388e3e2cdaffb1d49eca5"
+      },
+      "last_spent": {
+        "utc": "2026-11-28T18:57:14+00:00",
+        "height": 977971,
+        "txid": "63eb58b70157dbad2543680e59e9243f42b30f00b38388e3e2cdaffb1d49eca5"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:12+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 48,
@@ -452,7 +1148,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:36+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:36+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 2,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:16+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 49,
@@ -461,7 +1169,19 @@
       "label": "Binance coldwallet",
       "address_type": "P2SH",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:25+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:25+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 66,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:05+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 50,
@@ -470,7 +1190,19 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 5,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-25T18:00:31+00:00",
+        "height": 973103,
+        "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:14+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 51,
@@ -479,7 +1211,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 198,
+      "confirmed_outputs_spent": 9,
+      "last_received": {
+        "utc": "2026-11-27T11:15:46+00:00",
+        "height": 977796,
+        "txid": "cbb89d1b1fae21c7c8111e7d9b4daf2116bacca613ff30ffa7d148600316d52e"
+      },
+      "last_spent": {
+        "utc": "2026-03-31T15:22:46+00:00",
+        "height": 943078,
+        "txid": "0decddca3f041ebb66abe6fe0ab7f8af572e6baf917635b35ea1c1783c0c12aa"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:53+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 8
     },
     {
       "rank": 52,
@@ -488,7 +1236,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:22+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:22+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 128,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-10-24T20:26:44+00:00",
+        "height": 972970,
+        "txid": "d95b950e9793c1781b3b8af8f5c964770f252f014edf7ca2273e82949eb83ccc"
+      },
+      "last_spent": {
+        "utc": "2018-01-22T22:14:04+00:00",
+        "height": 505587,
+        "txid": "4a5b87d8145cfe8f0290dc5e0a1531bca2da38322ea8f496f1c4a6c581f2f8c2"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:42+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 6
     },
     {
       "rank": 53,
@@ -497,7 +1261,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 60,
+      "confirmed_outputs_spent": 2,
+      "last_received": {
+        "utc": "2026-11-20T19:51:17+00:00",
+        "height": 976776,
+        "txid": "fdd04ba620974b817264ec559ad2f2411f93dbc91b58593e18b0b19dddccf424"
+      },
+      "last_spent": {
+        "utc": "2026-09-25T16:28:31+00:00",
+        "height": 968566,
+        "txid": "75c75edf3cd0a2bae793612a2fe2389bd7dd3fabc0a16894a95242e0845c4f88"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:12+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 54,
@@ -506,7 +1286,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 497,
+      "confirmed_outputs_spent": 420,
+      "last_received": {
+        "utc": "2026-11-28T03:30:57+00:00",
+        "height": 977887,
+        "txid": "9c81739f32655542d11d82c81bcd89791fae116605016af251d53cb8e9049137"
+      },
+      "last_spent": {
+        "utc": "2026-11-28T01:43:07+00:00",
+        "height": 977881,
+        "txid": "4870b91deff8ca4620c475555f0bbc8faa61a9ecd67b6db52f45576f4c3b042d"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:24+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 55,
@@ -515,7 +1311,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:20+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:20+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 215,
+      "confirmed_outputs_spent": 19,
+      "last_received": {
+        "utc": "2026-11-25T04:54:08+00:00",
+        "height": 977468,
+        "txid": "eddc5fda1e2868700034a806e18174bd2dc95e7ab244cd9af801c53037cf5da0"
+      },
+      "last_spent": {
+        "utc": "2026-11-13T06:27:17+00:00",
+        "height": 975638,
+        "txid": "1af447b48a11b6b7dad194a5c9c6e2f8bbfaa4d2dac145e0c0cb901d86a292c6"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:24+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 56,
@@ -524,7 +1336,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 1376,
+      "confirmed_outputs_spent": 1295,
+      "last_received": {
+        "utc": "2026-11-28T14:52:40+00:00",
+        "height": 977948,
+        "txid": "2e30d5f88517cbe679d7ab8afb9b0012211be3112afd259fa55c65d4c6121441"
+      },
+      "last_spent": {
+        "utc": "2026-11-27T08:34:33+00:00",
+        "height": 977778,
+        "txid": "cb226a2dd476e7a369ed910a5fedf97556dd9f8da945e9d15267f1434a90fab1"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:27+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 57,
@@ -533,7 +1361,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T19:01:12+00:00"
+      "balance_checked_utc": "2026-11-28T19:01:12+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 29,
+      "confirmed_outputs_spent": 4,
+      "last_received": {
+        "utc": "2026-11-28T10:12:32+00:00",
+        "height": 977924,
+        "txid": "bb0ca3160e20fe5a7dba270bbe2b190ad3f6f48401574454e8c8d41ec4354ece"
+      },
+      "last_spent": {
+        "utc": "2026-11-25T15:44:05+00:00",
+        "height": 977530,
+        "txid": "2d4a5b1cadb236f160f08be2615576fff0088b1d24b449dbcfc2389213b8dc5d"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:27+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 58,
@@ -542,7 +1386,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:25+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:25+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 483,
+      "confirmed_outputs_spent": 349,
+      "last_received": {
+        "utc": "2026-10-23T01:59:38+00:00",
+        "height": 972691,
+        "txid": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35"
+      },
+      "last_spent": {
+        "utc": "2026-07-20T09:45:25+00:00",
+        "height": 958857,
+        "txid": "e2e83181d1bba490f660702ce8e5666d836da5e2de8917af0e4c1a1ac0a1014e"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:35+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 59,
@@ -551,7 +1411,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:35+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:35+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 1,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-22T09:36:44+00:00",
+        "height": 972600,
+        "txid": "814117eb6897447b8cd794045e9a3eefadfcf352f14ce1ea1220057bea48bcb7"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:37+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 60,
@@ -560,7 +1432,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:33+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:33+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 31,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-09-09T21:05:26+00:00",
+        "height": 966270,
+        "txid": "a4f014afa704ef272c677e1fefb2709288dc46b937425e500702f1e938096b7b"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:37+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 61,
@@ -569,7 +1453,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 63505,
+      "confirmed_outputs_spent": 50025,
+      "last_received": {
+        "utc": "2026-11-28T18:44:31+00:00",
+        "height": 977970,
+        "txid": "79d6e52a61f494959782cd2fc18297ba2576768174cdf8175831e874662ac64f"
+      },
+      "last_spent": {
+        "utc": "2026-11-25T04:19:32+00:00",
+        "height": 977463,
+        "txid": "a3778a90bfac6611c40da9aca6644da3cc4d03182fef8671644ffa1760a8e0b1"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:04+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 8
     },
     {
       "rank": 62,
@@ -578,7 +1478,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 65,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-23T01:59:38+00:00",
+        "height": 972691,
+        "txid": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:42+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 63,
@@ -587,7 +1499,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:33+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:33+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 81,
+      "confirmed_outputs_spent": 53,
+      "last_received": {
+        "utc": "2026-11-27T11:36:17+00:00",
+        "height": 977798,
+        "txid": "134efe79e61bef20546570fb722e5b3a1cbeb4ff49b734c201bc6f6b611c6af4"
+      },
+      "last_spent": {
+        "utc": "2026-10-23T06:57:05+00:00",
+        "height": 972730,
+        "txid": "9765b24ebe2be06514d1786ce92a516b5eb1e9ab98e49ba2040fdfafb80d9e1f"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:51+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 2
     },
     {
       "rank": 64,
@@ -596,7 +1524,23 @@
       "label": "OKEx",
       "address_type": "P2SH",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:26+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:26+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 465,
+      "confirmed_outputs_spent": 362,
+      "last_received": {
+        "utc": "2026-11-25T22:52:30+00:00",
+        "height": 977581,
+        "txid": "b9e7668207231df07117c99750e479b6000b32df9040970a0e60c2bc9f7cf39e"
+      },
+      "last_spent": {
+        "utc": "2026-11-25T22:52:30+00:00",
+        "height": 977581,
+        "txid": "b9e7668207231df07117c99750e479b6000b32df9040970a0e60c2bc9f7cf39e"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:46+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 65,
@@ -605,7 +1549,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:25+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:25+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 119,
+      "confirmed_outputs_spent": 99,
+      "last_received": {
+        "utc": "2026-11-18T10:27:23+00:00",
+        "height": 976413,
+        "txid": "e95c908da108b123db84b32d0bcf2221ff5dfa10160f5cb73fb844a4e67d4234"
+      },
+      "last_spent": {
+        "utc": "2026-10-02T12:27:14+00:00",
+        "height": 969588,
+        "txid": "99802b023009df473fff89f9c328a5c072a39526a3935293b053a12885bf73f8"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:46+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 66,
@@ -614,7 +1574,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 177,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-18T04:40:53+00:00",
+        "height": 976379,
+        "txid": "c0d8714d9f35bf928f3d4e85f7ad4254e7384ed1be10f5259af39b9320f0e1fd"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:45+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 67,
@@ -623,7 +1595,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 1317,
+      "confirmed_outputs_spent": 644,
+      "last_received": {
+        "utc": "2026-11-28T13:12:13+00:00",
+        "height": 977945,
+        "txid": "aef55606e4f8515ed7336dfb03f5ad4116482f30416a02cbb287667d4f344b53"
+      },
+      "last_spent": {
+        "utc": "2026-11-14T11:24:48+00:00",
+        "height": 975788,
+        "txid": "ff909b864059972467a27bea5d5981d1cdacbe2d47496507e8a0b3d09f3a48b7"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:46+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 68,
@@ -632,7 +1620,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 1,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-08-28T09:53:49+00:00",
+        "height": 964409,
+        "txid": "296686e1d5841e9b8e65f05ddcabffd18a2b44fd6f391251707b5418ea353fc5"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:46+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 69,
@@ -641,7 +1641,23 @@
       "label": null,
       "address_type": "Taproot",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:28+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:28+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 299,
+      "confirmed_outputs_spent": 124,
+      "last_received": {
+        "utc": "2026-11-19T10:23:32+00:00",
+        "height": 976566,
+        "txid": "ebf14ccf7bc81667dcfcfe2a323e7c189e34ac0e9001d9d23ef178388315dae7"
+      },
+      "last_spent": {
+        "utc": "2026-11-28T14:52:40+00:00",
+        "height": 977948,
+        "txid": "f488b46fe6895e5a95483a29950df96fde4816caf51aacf0022269cac861ab86"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:52+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 3
     },
     {
       "rank": 70,
@@ -650,7 +1666,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:25+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:25+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 472,
+      "confirmed_outputs_spent": 402,
+      "last_received": {
+        "utc": "2026-11-27T09:22:30+00:00",
+        "height": 977786,
+        "txid": "00a8592a3d8c7bc65f25abdbf9d07aa992485a7b6a64c23e84334e926b976160"
+      },
+      "last_spent": {
+        "utc": "2026-11-27T09:22:30+00:00",
+        "height": 977786,
+        "txid": "00a8592a3d8c7bc65f25abdbf9d07aa992485a7b6a64c23e84334e926b976160"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:53+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 71,
@@ -659,7 +1691,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:22+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:22+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 145,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-23T01:59:38+00:00",
+        "height": 972691,
+        "txid": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:53+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 72,
@@ -668,7 +1712,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:20+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:20+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 1434,
+      "confirmed_outputs_spent": 912,
+      "last_received": {
+        "utc": "2026-11-28T15:22:50+00:00",
+        "height": 977950,
+        "txid": "fe25224eedcd83afc86d46e825d53127588ee4a9d5466c47e373350b0ffff6d4"
+      },
+      "last_spent": {
+        "utc": "2026-11-22T15:07:14+00:00",
+        "height": 977067,
+        "txid": "5f56b63b42b99489938c879a72d06f7b9eaee838f1d56eb4c334d5cee729c58d"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:52+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 73,
@@ -677,7 +1737,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:13+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:13+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 15,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-04-05T13:41:00+00:00",
+        "height": 943769,
+        "txid": "b96af58ce9e407a7cb4df84fdaee23a4be61631e17826ebf4d329eeab5359550"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:53+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 74,
@@ -686,7 +1758,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 302,
+      "confirmed_outputs_spent": 299,
+      "last_received": {
+        "utc": "2026-11-27T18:25:46+00:00",
+        "height": 977830,
+        "txid": "19fb96d18ff660b483c1b41b46941dbbb11f024f6fc75473253fba8b60539d68"
+      },
+      "last_spent": {
+        "utc": "2026-11-24T17:21:04+00:00",
+        "height": 977393,
+        "txid": "3888a818aa3b36c6de2cf9a39230529ed3338ebbd04ee4a51a449ad8e7713d12"
+      },
+      "activity_checked_utc": "2026-11-28T19:08:56+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 75,
@@ -695,7 +1783,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:20+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:20+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 1,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-06-02T04:47:26+00:00",
+        "height": 952072,
+        "txid": "529c1748e7fea17279007b4f1b56dba1b3d3710725d8f82ca351facc8e72e34e"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:01+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 76,
@@ -704,7 +1804,19 @@
       "label": "Binance Pool",
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:25+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:25+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 1644,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-10-23T01:59:38+00:00",
+        "height": 972691,
+        "txid": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:01+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 77,
@@ -713,7 +1825,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 109,
+      "confirmed_outputs_spent": 12,
+      "last_received": {
+        "utc": "2026-11-24T16:15:19+00:00",
+        "height": 977386,
+        "txid": "3e15911eedd1c843fe678bac0a081f6b4f161b3da53cbe1086741ec9784ead8d"
+      },
+      "last_spent": {
+        "utc": "2025-01-08T02:25:30+00:00",
+        "height": 878295,
+        "txid": "7d5c629f504f3f59d8f41877280ffdd54169ca41ff9b3ce34cab94bf1d40d075"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:24+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 3
     },
     {
       "rank": 78,
@@ -722,7 +1850,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:33+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:33+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 63,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:58+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 1
     },
     {
       "rank": 79,
@@ -731,7 +1871,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 90,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:08:58+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 80,
@@ -740,7 +1892,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 50,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "aeef068130700b32490744ee22f2e725427872e37522c363fd6c72acd2ef16b2"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:00+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 2
     },
     {
       "rank": 81,
@@ -749,7 +1917,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 41,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "64894a07b939d8045a6fb3af5beae622f7842b81e49212a6fbfb471870e59c36"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:00+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 2
     },
     {
       "rank": 82,
@@ -758,7 +1942,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:21+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:21+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 41,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "d6894a90a83dc6433991a163efd4be9aa26a2bb7edc162635bdff8be67787245"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:03+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 2
     },
     {
       "rank": 83,
@@ -767,7 +1967,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 41,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "c4fd1a2ab2b935a8403e8e1ee234bb8a10fa67bf4f9fcb02c0d9abd7ef3e37a6"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:05+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 2
     },
     {
       "rank": 84,
@@ -776,7 +1992,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 41,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "d5c60ff53550663375cd12c709731f4ba2a73b28b0750abc5df443e880288489"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:08+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 2
     },
     {
       "rank": 85,
@@ -785,7 +2017,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:21+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:21+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 56,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "e277351cc0ec5e7101a2d9f9f3fe276c53db29ccbce32852d8b646558f8470c2"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:20+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 3
     },
     {
       "rank": 86,
@@ -794,7 +2042,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 44,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "c54e56124b1d19d4fd3333cafe6547d7eff0a3e1722022644497f9eeb7a2b1b7"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:21+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 2
     },
     {
       "rank": 87,
@@ -803,7 +2067,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:22+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:22+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 43,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "aa6426c405adf8bd5171c023d44bcf9a1c4057337aeb9033f80b00f5cbfa48bb"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:10+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 2
     },
     {
       "rank": 88,
@@ -812,7 +2092,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 38,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T10:42:08+00:00",
+        "height": 761392,
+        "txid": "7b43b3e1479498d5583cc13d22e6a44bb50089b783e3ba38e1a0de5478bc80c9"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:09+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 2
     },
     {
       "rank": 89,
@@ -821,7 +2117,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:22+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:22+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 54,
+      "confirmed_outputs_spent": 1,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2022-11-02T07:24:29+00:00",
+        "height": 761378,
+        "txid": "0aead9fee9f8f583f60a24eff4d4f9101e6a52d539f3a8e8b03002002cfa14db"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:12+00:00",
+      "activity_source": "blockstream.info",
+      "history_pages_checked": 3
     },
     {
       "rank": 90,
@@ -830,7 +2142,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 88,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-21T03:47:33+00:00",
+        "height": 976837,
+        "txid": "5710ae7691a7c3565d8868206167c595fe729af50fa50d8fc5d757dc9c1517c4"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:07+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 91,
@@ -839,7 +2163,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 20,
+      "confirmed_outputs_spent": 5,
+      "last_received": {
+        "utc": "2026-11-27T10:18:39+00:00",
+        "height": 977790,
+        "txid": "8bcef7d7f036b9b66a8f063a8dbfe2917e38b1251b04f8d8e092267ec2749122"
+      },
+      "last_spent": {
+        "utc": "2026-11-17T09:55:00+00:00",
+        "height": 976255,
+        "txid": "b83806375d2b3ad1e0fb83910813aa330f5bcafb3ea554fbbcb9a2983ae8c44a"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:09+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 92,
@@ -848,7 +2188,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:44:32+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:32+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 3845,
+      "confirmed_outputs_spent": 3737,
+      "last_received": {
+        "utc": "2026-11-28T08:03:07+00:00",
+        "height": 977912,
+        "txid": "924f778831140c1916ee2305457be1c2b0ac5579c94ee3cfc53fcc517c4f6dda"
+      },
+      "last_spent": {
+        "utc": "2026-11-28T06:43:39+00:00",
+        "height": 977910,
+        "txid": "51cc0e2dafb076f71a97b9794679ad225ea01dd5326cce6285debfefd27c0a12"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:24+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 93,
@@ -857,7 +2213,23 @@
       "label": null,
       "address_type": "P2SH",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T19:01:12+00:00"
+      "balance_checked_utc": "2026-11-28T19:01:12+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 210,
+      "confirmed_outputs_spent": 101,
+      "last_received": {
+        "utc": "2026-11-27T08:34:33+00:00",
+        "height": 977778,
+        "txid": "3ec9bc19fe393c4c41dde1213fd62238e16a2b83059ebfebe1838ea7aa3bd99c"
+      },
+      "last_spent": {
+        "utc": "2026-11-18T15:30:10+00:00",
+        "height": 976453,
+        "txid": "d54bf03013c56f757e5f69b9a8806802140e3d1bacc9c1d6e3a9b7e0132aae4f"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:12+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 94,
@@ -866,7 +2238,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "Blockstream",
-      "balance_checked_utc": "2026-11-28T18:45:10+00:00"
+      "balance_checked_utc": "2026-11-28T18:45:10+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 14,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:23+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 95,
@@ -875,7 +2259,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 23,
+      "confirmed_outputs_spent": 3,
+      "last_received": {
+        "utc": "2026-09-10T12:08:20+00:00",
+        "height": 966358,
+        "txid": "ddb50ad2c9c0f245f0efcb7e72cf2646a77dce5cf3ec5a56265e652a948878bc"
+      },
+      "last_spent": {
+        "utc": "2026-06-16T05:27:20+00:00",
+        "height": 953893,
+        "txid": "f8d77de57e4da2e559eea906f6d6fa9227a3f39f4ca9b77579344f44dead967f"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:12+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 96,
@@ -884,7 +2284,19 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:30+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:30+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 18,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:14+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 97,
@@ -893,7 +2305,23 @@
       "label": null,
       "address_type": "SegWit",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:35+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:35+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 364,
+      "confirmed_outputs_spent": 210,
+      "last_received": {
+        "utc": "2026-11-27T16:58:59+00:00",
+        "height": 977821,
+        "txid": "b67cd933a84f88fd6278dcc8256529923f6a6ea2054799e8309bc0ca88d51d29"
+      },
+      "last_spent": {
+        "utc": "2026-11-27T16:58:59+00:00",
+        "height": 977821,
+        "txid": "b67cd933a84f88fd6278dcc8256529923f6a6ea2054799e8309bc0ca88d51d29"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:16+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 1
     },
     {
       "rank": 98,
@@ -902,7 +2330,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:23+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:23+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 77,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:24+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     },
     {
       "rank": 99,
@@ -911,7 +2351,23 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "BTCScan",
-      "balance_checked_utc": "2026-11-28T18:44:19+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:19+00:00",
+      "ever_spent": true,
+      "confirmed_outputs_received": 78,
+      "confirmed_outputs_spent": 4,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": {
+        "utc": "2025-12-12T07:08:10+00:00",
+        "height": 927535,
+        "txid": "33e0c5debcfebb5c6765748f7ffb1c2ca45da1fa04e5b93a4719e2ce16fa9bf2"
+      },
+      "activity_checked_utc": "2026-11-28T19:09:19+00:00",
+      "activity_source": "btcscan.org",
+      "history_pages_checked": 2
     },
     {
       "rank": 100,
@@ -920,7 +2376,19 @@
       "label": null,
       "address_type": "Legacy",
       "balance_source": "Mempool.space",
-      "balance_checked_utc": "2026-11-28T18:44:20+00:00"
+      "balance_checked_utc": "2026-11-28T18:44:20+00:00",
+      "ever_spent": false,
+      "confirmed_outputs_received": 125,
+      "confirmed_outputs_spent": 0,
+      "last_received": {
+        "utc": "2026-11-09T14:34:46+00:00",
+        "height": 975184,
+        "txid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038"
+      },
+      "last_spent": null,
+      "activity_checked_utc": "2026-11-28T19:09:19+00:00",
+      "activity_source": "mempool.space",
+      "history_pages_checked": 1
     }
   ],
   "candidate_source_watermarks": {
@@ -928,5 +2396,8 @@
       "time_utc": "2026-11-28T18:57:14Z",
       "block_height": 977971
     }
-  }
+  },
+  "activity_snapshot_utc": "2026-11-28T19:10:51+00:00",
+  "activity_started_utc": "2026-11-28T19:07:37+00:00",
+  "activity_observed_tip": 977971
 }

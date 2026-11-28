@@ -1,16 +1,38 @@
 #!/usr/bin/env python3
-"""Embed the validated snapshot into a dependency-free GitHub Pages page."""
-import csv,json,sys,re
+"""Validate the snapshot and generate self-contained Pages HTML and CSV."""
+import csv,datetime as dt,io,json,re
 from pathlib import Path
 root=Path(__file__).resolve().parent
-data=json.loads((root/'docs'/'snapshot.json').read_text())
-rows=data['addresses']; assert len(rows)==100
+docs=root/'docs'
+data=json.loads((docs/'snapshot.json').read_text())
+rows=data['addresses'];assert len(rows)==100 and data['schema_version']==2
 assert [r['rank'] for r in rows]==list(range(1,101))
 assert len({r['address'] for r in rows})==100
 assert sorted(rows,key=lambda r:(-r['balance_sats'],r['address']))==rows
 assert all(type(r['balance_sats']) is int and r['balance_sats']>0 for r in rows)
 assert data['total_sats']==sum(r['balance_sats'] for r in rows)
 assert data['price_usd']>0 and data['candidates_checked']>=100
-with (root/'docs'/'bitcoin-rich-list.csv').open() as f: assert [int(r['balance_sats']) for r in csv.DictReader(f)]==[r['balance_sats'] for r in rows]
-page=(root/'site.html').read_text().replace('%%DATA%%',json.dumps(data,separators=(',',':')).replace('<','\\u003c'))
-(root/'docs'/'index.html').write_text(page)
+def flags(r):
+ assert type(r['ever_spent']) is bool
+ assert r['ever_spent']==(r['confirmed_outputs_spent']>0)
+ assert bool(r['last_spent'])==r['ever_spent']
+ assert r['confirmed_outputs_received']>0 and r['confirmed_outputs_spent']<=r['confirmed_outputs_received']
+ assert r['last_received']
+ for kind in ['last_received','last_spent']:
+  e=r[kind]
+  if e is not None:
+   assert re.fullmatch('[0-9a-f]{64}',e['txid']) and 0<e['height']<=data['activity_observed_tip']
+   assert dt.datetime.fromisoformat(e['utc']) <= dt.datetime.fromisoformat(r['activity_checked_utc'])+dt.timedelta(hours=2)
+for r in rows:flags(r)
+def record(r):
+ v={k:r[k] for k in ['rank','address','balance_sats','label','address_type','balance_source','balance_checked_utc','ever_spent','confirmed_outputs_received','confirmed_outputs_spent','activity_source','activity_checked_utc']}
+ for kind in ['last_received','last_spent']:
+  for k in ['utc','height','txid']:v[f'{kind}_{k}']=(r[kind] or {}).get(k)
+ return v
+items=list(map(record,rows));buf=io.StringIO(newline='')
+w=csv.DictWriter(buf,fieldnames=list(items[0]));w.writeheader();w.writerows(items)
+snap=lambda x:json.dumps(x,separators=(',',':')).replace('<','\\u003c')
+page=(root/'site.html').read_text().replace('%%CSV%%',snap(buf.getvalue())).replace('%%DATA%%',snap(data))
+(docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
+(docs/'index.html').write_text(page)
+print(len(rows),sum(r['ever_spent'] for r in rows),sum(not r['ever_spent'] for r in rows))
