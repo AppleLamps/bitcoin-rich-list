@@ -6,6 +6,7 @@ root=Path(__file__).resolve().parent
 docs=root/'docs'
 data=json.loads((docs/'snapshot.json').read_text())
 from refresh import RANK_LIMIT
+from discover import BASE, generate, seo, structured
 rows=data['addresses'];count=len(rows);assert count==RANK_LIMIT and data['schema_version']==2
 assert [r['rank'] for r in rows]==list(range(1,count+1))
 assert len({r['address'] for r in rows})==count
@@ -34,7 +35,10 @@ def record(r):
 items=list(map(record,rows));buf=io.StringIO(newline='')
 w=csv.DictWriter(buf,fieldnames=list(items[0]),lineterminator='\n');w.writeheader();w.writerows(items)
 snap=lambda x:json.dumps(x,separators=(',',':')).replace('<','\\u003c')
-page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data))
+metadata=seo(f'Bitcoin Rich List: Top {count:,} Bitcoin Addresses',
+             f'Explore the top {count:,} Bitcoin addresses by confirmed BTC balance. Search the rankings, compare last received and spent dates, and download the data.', BASE)
+page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data))
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)
+generate(docs,data)
 print(len(rows),sum(r['ever_spent'] for r in rows),sum(not r['ever_spent'] for r in rows))

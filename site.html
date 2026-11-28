@@ -4,8 +4,11 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f0ede3">
-<meta name="description" content="A searchable ledger of the %%COUNT%% largest Bitcoin addresses with confirmed balances, last receipts and last spends.">
-<title>Bitcoin Rich List</title>
+%%SEO%%
+<link rel="alternate" type="application/json" title="Full address snapshot" href="snapshot.json">
+<link rel="alternate" type="text/csv" title="Bitcoin Rich List CSV" href="bitcoin-rich-list.csv">
+<link rel="alternate" type="text/plain" title="AI and data guide" href="llms.txt">
+%%DATASET%%
 <style>
 
 :root{color-scheme:light;--paper:#f0ede3;--ink:#211f19;--muted:#5c574a;--line:#b5ae9f;--oxide:#9e301a;--rail:#d8cfbd;--thumb:#837765;--mono:"Courier New",monospace;--sans:system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
@@ -88,7 +91,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 </style>
 </head>
 <body><div class="wrap">
-<nav class="mast" aria-label="Site links"><span class="imprint"><b aria-hidden="true">₿</b> Bitcoin mainnet</span><a href="#method">Sources &amp; method ↘</a></nav>
+<nav class="mast" aria-label="Site links"><span class="imprint"><b aria-hidden="true">₿</b> Bitcoin mainnet</span><a href="data.html">Dataset &amp; AI ↗</a></nav>
 <main>
 <header class="lintel">
 <div><p class="eyebrow">Address register&nbsp; / &nbsp;Block <span id="block">—</span></p><h1>Bitcoin Rich List</h1><p class="subtitle">The %%COUNT%% largest addresses, ranked by confirmed BTC balance.</p></div>
@@ -111,7 +114,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 <thead role="rowgroup"><tr role="row"><th scope="col" id="th-rank" class="rank-col" aria-sort="ascending"><button type="button" class="sort-head" id="sort-rank"><span>Rank</span><span class="sort-icon" id="icon-rank" aria-hidden="true">↑</span></button><span class="mobile-col-label">Rank</span></th><th scope="col" id="th-address"><button type="button" class="sort-head" id="sort-address"><span>Address</span><span class="sort-icon" id="icon-address" aria-hidden="true">↕</span></button><span class="mobile-col-label">Address</span></th><th scope="col" id="th-balance" class="balance-col"><button type="button" class="sort-head" id="sort-balance"><span id="bal-head">Balance (BTC)</span><span class="sort-icon" id="icon-balance" aria-hidden="true">↕</span></button><span class="mobile-col-label" id="bal-mobile">Balance (BTC)</span></th><th scope="col" id="th-received" class="date-col"><button type="button" class="sort-head" id="sort-received"><span>Last received</span><span class="sort-icon" id="icon-received" aria-hidden="true">↕</span></button><span class="mobile-col-label">Last received</span></th><th scope="col" id="th-spent" class="date-col"><button type="button" class="sort-head" id="sort-spent"><span>Last spent</span><span class="sort-icon" id="icon-spent" aria-hidden="true">↕</span></button><span class="mobile-col-label">Last spent</span></th><th class="action-col" scope="col"><span class="vh">Copy address</span></th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody></table>
 <div id="empty" hidden>No addresses match. <button class="control" id="reset">Clear filters</button></div>
-<noscript><p>JavaScript is off. Download CSV or JSON to see all %%COUNT%% ranks and their activity.</p></noscript>
+<noscript><p>JavaScript is off. Download CSV or JSON or <a href="data.html">browse the static rank index</a> to see all %%COUNT%% addresses and their activity.</p></noscript>
 <nav class="pagination" id="pagination" aria-label="Pages"><button type="button" class="control" id="prev">← Previous</button><span id="page"></span><div class="page-actions"><button type="button" class="control" id="next">Next →</button><button type="button" class="control" id="last">Last page</button></div></nav>
 </section></div>
 <dl class="receipt" aria-label="Snapshot totals"><div><dt>Total on list</dt><dd id="total"></dd><dd id="total-usd"></dd></div><div><dt>Never spent</dt><dd id="unspent-count"></dd></div><div><dt>Smallest balance</dt><dd id="min"></dd></div></dl>
@@ -119,7 +122,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 <p>The published balance snapshot ranks confirmed satoshis in a pool of <strong id="candidates"></strong> candidate addresses from <a href="https://chainquery.com/lists/rich-list">ChainQuery</a>, <a href="https://www.coinlore.com/coin/bitcoin/richlist/100">CoinLore</a>, <a href="https://sochain.com/btc/rich-list">SoChain</a>, <a href="https://satoshibench.com/explore/rich-list/">SatoshiBench</a><span id="extra-source" hidden> and <a href="https://openbitcoin.com/rich-list">OpenBitcoin</a></span>. It is not an enumeration of all Bitcoin UTXOs. Labels are ChainQuery attributions, not proof of ownership. An address is not a person.</p>
 <p><strong>Last received</strong> is the newest confirmed transaction with an output paying the address. <strong>Last spent</strong> is the newest confirmed transaction spending an output from it. An address can receive and spend in the same transaction. <strong>Never spent</strong> means no confirmed output from that address has been spent; it does not identify an owner or imply that the coins are lost.</p>
 <p>Dates use the associated block’s UTC timestamp. The date links open the transactions. The activity scan excludes mempool transactions and is separate from the balance snapshot. USD uses the <a href="https://api.coinbase.com/v2/prices/BTC-USD/spot">Coinbase spot quote</a> checked at <span id="price-time"></span>. Exact satoshis, UTC times, block heights and transaction IDs are in the data exports.</p></details>
-</main><footer class="footer"><span>Bitcoin Rich List / Confirmed activity only</span><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
+</main><footer class="footer"><span>Bitcoin Rich List / Confirmed activity only</span><a href="#method">Sources &amp; method</a><a href="llms.txt">AI guide</a><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
 <div class="toast" id="toast" role="status" hidden></div></div>
 <script type="application/json" id="snapshot">%%DATA%%</script>
 <script type="application/json" id="csv-fields">%%CSV_FIELDS%%</script>
