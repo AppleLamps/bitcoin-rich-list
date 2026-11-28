@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a dated, Esplora-checked Top 200 snapshot (standard library only)."""
+"""Build a dated, Esplora-checked Top 300 snapshot (standard library only)."""
 import argparse
 import concurrent.futures as cf,datetime as dt,hashlib,html,json,re,urllib.request
 from activity import HOSTS,get as explorer_get
@@ -9,8 +9,8 @@ CHAIN='https://chainquery.com/lists/rich-list'
 COINLORE='https://www.coinlore.com/coin/bitcoin/richlist/100'
 SOCHAIN="https://sochain.com/btc/rich-list"
 SATOSHIBENCH="https://data.satoshibench.com/snapshots/rich-list.json"
-RANK_LIMIT=200
-SOURCE_DEPTH=300
+RANK_LIMIT=300
+SOURCE_DEPTH=400
 PRICE_URL='https://api.coinbase.com/v2/prices/BTC-USD/spot'
 ADDR=r'(?:bc1[ac-hj-np-z02-9]{25,60}|[13][1-9A-HJ-NP-Za-km-z]{25,34})'
 def get(u, timeout=12):
@@ -28,7 +28,7 @@ def art(s):
  return 'Taproot' if s.startswith('bc1p') else 'SegWit' if s.startswith('bc1q') else 'P2SH' if s.startswith('3') else 'Legacy'
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--source-dir',type=Path,help="Read saved source responses (chainquery.html, coinlore.html, sochain-1.html through sochain-3.html, satoshibench.json)")
+ parser.add_argument('--source-dir',type=Path,help="Read saved source responses (chainquery.html, coinlore.html, sochain-1.html through sochain-4.html, satoshibench.json)")
  parser.add_argument('--balance-cache',type=Path,help='Resume a verification run without losing successful explorer checks')
  parser.add_argument('--out-dir',type=Path,default=ROOT/'docs',help='Snapshot output directory')
  args=parser.parse_args()

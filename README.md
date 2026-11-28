@@ -1,6 +1,6 @@
 # Bitcoin Rich List
 
-A searchable ledger of 200 Bitcoin addresses with confirmed balances, spend history, and direct transaction links. Rankings are by address, not by person or consolidated wallet.
+A searchable ledger of 300 Bitcoin addresses with confirmed balances, spend history, and direct transaction links. Rankings are by address, not by person or consolidated wallet.
 
 ## Use the site
 
@@ -14,7 +14,7 @@ python3 activity.py
 python3 build.py
 ```
 
-- `refresh.py` unions candidates from ChainQuery, CoinLore, the first 300 SoChain ranks, and the first 300 SatoshiBench UTXO snapshot ranks, recomputes address balances from Esplora endpoints and records the observation window. It does not enumerate all Bitcoin UTXOs.
+- `refresh.py` unions candidates from ChainQuery, CoinLore, the first 400 SoChain ranks, and the first 400 SatoshiBench UTXO snapshot ranks, recomputes address balances from Esplora endpoints and records the observation window. It does not enumerate all Bitcoin UTXOs.
 - `activity.py` checks the ranked addresses' confirmed output counts and scans newest-first confirmed histories until it has found the most recent receipt and spend. An address with no confirmed spent output is labeled “Never spent”. A receipt and a spend can come from the same transaction. Timestamps are from the associated blocks, in UTC.
 - For an activity-only refresh, use `python3 activity.py /tmp/rich-list-activity-YYYY-MM-DD` with a new cache directory and run `build.py`. Reuse the same directory only to resume the same check. The ranking balance snapshot and activity check are separately timestamped.
 - For a ranking refresh, you can pass `--previous /path/to/previous-snapshot.json` to `activity.py` to reuse prior, sufficiently confirmed receipt/spend records only when the corresponding cumulative output count is unchanged. Copy the previous snapshot before running `refresh.py`.
