@@ -34,11 +34,12 @@ def event(tx):
 def sides(tx,a):
  return (any(p.get('scriptpubkey_address')==a for p in tx['vout']),
          any((t.get('prevout') or {}).get('scriptpubkey_address')==a for t in tx['vin']))
-def analyze(a,cache,previous,stable_height):
+def analyze(a,cache,previous,stable_height,stats_response=None):
  f=cache/(a+'.json')
  if f.exists():return json.loads(f.read_text())
  pref=int(hashlib.sha256(a.encode()).hexdigest(),16)%len(HOSTS)
- p,i=get('address/'+a,pref);assert p['address']==a
+ p,i=stats_response if stats_response is not None else get('address/'+a,pref)
+ assert p['address']==a
  s=p['chain_stats'];fcount=s['funded_txo_count'];scount=s['spent_txo_count'];assert fcount>0 and scount>=0
  old=previous.get(a)
  # A side's cumulative count can only grow on a common chain. Reuse

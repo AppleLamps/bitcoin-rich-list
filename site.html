@@ -64,7 +64,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 .notes summary{cursor:pointer;font-weight:650;color:var(--ink)}.notes p{max-width:80ch}.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 0 23px;color:var(--muted)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:9px 14px;background:var(--ink);color:var(--paper);font:.85rem var(--mono);z-index:2}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:1060px){.layout{grid-template-columns:115px minmax(0,1fr);gap:16px}.tab{grid-template-columns:1.7rem 1fr}.action-col{width:8%}.balance-col{width:20%}.date-col{width:14%}}
+@media(max-width:1060px){.layout{grid-template-columns:125px minmax(0,1fr);gap:16px}.tab{grid-template-columns:1.7rem 1fr}.action-col{width:8%}.balance-col{width:20%}.date-col{width:14%}}
 @media(max-width:850px){.layout{display:block}.folio{display:flex;position:static;max-height:none;overflow:visible;align-items:center;justify-content:space-between;gap:10px;border-top:0;border-bottom:1px solid var(--line);padding:0 0 9px;margin-bottom:13px}.folio-buttons,.folio-note{display:none}.jump{display:block;width:min(58%,180px);min-height:44px;font:700 .84rem var(--mono)}.mast{margin-top:12px}}
 @media(max-width:680px){.lintel{grid-template-columns:1fr;gap:12px;padding:16px 0 12px}.profile svg{height:42px}.subtitle{margin-top:9px}.mast{padding:6px 0}.layout{margin-top:9px}
 .tools{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr) auto;gap:6px}.field:first-child{grid-column:1/-1}.field input,.field select{font-size:16px}.field select{padding-inline:3px}.switch button{padding-inline:6px}
@@ -110,7 +110,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 </main><footer class="footer"><span>Bitcoin Rich List / Confirmed activity only</span><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
 <div class="toast" id="toast" role="status" hidden></div></div>
 <script type="application/json" id="snapshot">%%DATA%%</script>
-<script type="application/json" id="csv-inline">%%CSV%%</script>
+<script type="application/json" id="csv-fields">%%CSV_FIELDS%%</script>
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("snapshot").textContent);
@@ -192,7 +192,7 @@ function sortRows(rows,key,dir){
 }
 function render(){
  const q=el("search").value.trim().toLowerCase(),f=el("filter").value,s=el("sort").value;
- const rnk=q.match(/^#?(\d{1,3})$/);const matches=data.addresses.filter(r=>(!f||(f==="spent")===r.ever_spent)&&(!q||(rnk?Number(rnk[1])===r.rank:[r.address,r.label||"",r.address_type].some(x=>x.toLowerCase().includes(q)))));
+ const rnk=q.match(/^#?(\d+|\d{1,3}(?:,\d{3})+)$/);const matches=data.addresses.filter(r=>(!f||(f==="spent")===r.ever_spent)&&(!q||(rnk?Number(rnk[1].replaceAll(",",""))===r.rank:[r.address,r.label||"",r.address_type].some(x=>x.toLowerCase().includes(q)))));
  const [key,dir]=s.split("-");
  sortRows(matches,key,dir);
  pageCount=Math.max(1,Math.ceil(matches.length/PER_PAGE));page=Math.max(1,Math.min(page,pageCount));
@@ -213,7 +213,7 @@ function render(){
  el("rows").replaceChildren(frag);el("empty").hidden=matches.length!==0;el("pagination").hidden=pageCount<=1;
  el("prev").disabled=page<=1;el("next").disabled=page>=pageCount;el("last").disabled=page>=pageCount;
  text("page","Page "+page+" / "+pageCount);
- text("result",view.length?(from+1)+(view.length>1?"–"+(from+view.length):"")+" of "+matches.length+" address"+(matches.length===1?"":"es"):"0 addresses");
+ text("result",view.length?whole.format(from+1)+(view.length>1?"–"+whole.format(from+view.length):"")+" of "+whole.format(matches.length)+" address"+(matches.length===1?"":"es"):"0 addresses");
  const balanceLabel="Balance ("+unit.toUpperCase()+")";
  text("bal-head",balanceLabel);text("bal-mobile",balanceLabel);
  for(const k of Object.keys(sortKeys)){
@@ -235,7 +235,17 @@ el("jump").addEventListener("change",()=>go(Number(el("jump").value)));
 el("prev").addEventListener("click",()=>go(page-1));el("next").addEventListener("click",()=>go(page+1));el("last").addEventListener("click",()=>go(pageCount));
 for(const u of ["btc","usd"]){el(u).addEventListener("click",()=>{unit=u;for(const j of ["btc","usd"])el(j).setAttribute("aria-pressed",String(u===j));render();});}
 if(location.protocol==="file:"){
- const csv=JSON.parse(el("csv-inline").textContent);
+ const fields=JSON.parse(el("csv-fields").textContent);
+ const fieldValue=(r,k)=>{
+  if(k.startsWith("last_received_"))return r.last_received?.[k.slice(14)];
+  if(k.startsWith("last_spent_"))return r.last_spent?.[k.slice(11)];
+  return r[k];
+ };
+ const cell=v=>{
+  const s=v==null?"":v===true?"True":v===false?"False":String(v);
+  return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;
+ };
+ const csv=[fields.join(","),...data.addresses.map(r=>fields.map(k=>cell(fieldValue(r,k))).join(","))].join("\n")+"\n";
  el("csv").href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
  el("json").href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
 }

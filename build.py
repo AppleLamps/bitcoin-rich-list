@@ -34,7 +34,7 @@ def record(r):
 items=list(map(record,rows));buf=io.StringIO(newline='')
 w=csv.DictWriter(buf,fieldnames=list(items[0]),lineterminator='\n');w.writeheader();w.writerows(items)
 snap=lambda x:json.dumps(x,separators=(',',':')).replace('<','\\u003c')
-page=(root/'site.html').read_text().replace('%%COUNT%%',str(count)).replace('%%CSV%%',snap(buf.getvalue())).replace('%%DATA%%',snap(data))
+page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data))
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)
 print(len(rows),sum(r['ever_spent'] for r in rows),sum(not r['ever_spent'] for r in rows))
