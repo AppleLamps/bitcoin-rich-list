@@ -1,0 +1,101 @@
+rank,address,balance_sats,label,address_type,balance_source,balance_checked_utc
+1,34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo,24859759296803,Binance coldwallet,P2SH,Mempool.space,2026-11-28T18:44:25+00:00
+2,3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6,16487839644777,Binance coldwallet,P2SH,Mempool.space,2026-11-28T18:44:28+00:00
+3,bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97,15701008337263,"Bitfinex (cold wallet, ChainQuery-attributed)",SegWit,BTCScan,2026-11-28T18:44:32+00:00
+4,bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2,14084998559801,Robinhood coldwallet,SegWit,Blockstream,2026-11-28T18:45:10+00:00
+5,bc1qjasf9z3h7w3jspkhtgatgpyvvzgpa2wwd2lr0eh5tx44reyn2k7sfc27a4,9693240698012,"Tether (BTC reserves, ChainQuery-attributed)",SegWit,Blockstream,2026-11-28T18:44:32+00:00
+6,bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt,9464348826145,Bitfinex Hack Recovery,SegWit,BTCScan,2026-11-28T18:44:30+00:00
+7,bc1qd4ysezhmypwty5dnw7c8nqy5h5nxg0xqsvaefd0qn5kq32vwnwqqgv4rzr,9185011567513,,SegWit,BTCScan,2026-11-28T18:44:30+00:00
+8,1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP,8013226360605,Upbit (cold wallet),Legacy,BTCScan,2026-11-28T18:44:19+00:00
+9,1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF,7995726874324,MtGox Hack,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+10,bc1q8yj0herd4r4yxszw3nkfvt53433thk0f5qst4g,7831703670753,,SegWit,Blockstream,2026-11-28T18:44:30+00:00
+11,bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6,6937018476959,SilkRoad FBI Confiscated,SegWit,BTCScan,2026-11-28T18:44:30+00:00
+12,3LYJfcfHPXYJreMsASk2jkn69LWEYKzexb,6820000614890,Binance BTCB Reserve,P2SH,Mempool.space,2026-11-28T18:44:28+00:00
+13,bc1q0ymzksy046tv4z88ts5nmu7s574umnwmdev3rt,6065750689040,Kraken (unconfirmed),SegWit,Blockstream,2026-11-28T18:44:28+00:00
+14,3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd,5430467082840,OKEx,P2SH,Mempool.space,2026-11-28T18:44:28+00:00
+15,1LdRcdxfbSnmCYYNdeYpUnztiYzVfBEQeC,5388006669170,,Legacy,Blockstream,2026-11-28T18:44:22+00:00
+16,1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA,5183040196844,,Legacy,Blockstream,2026-11-28T18:44:19+00:00
+17,1LruNZjwamWJXThX2Y8C2d47QqhAkkc5os,4400008815540,,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+18,bc1qwfkngwsl3n2yrnttsmv3q849arwjlxzay34v7e,4335596552439,,SegWit,Blockstream,2026-11-28T18:44:33+00:00
+19,bc1q4j7fcl8zx5yl56j00nkqez9zf3f6ggqchwzzcs5hjxwqhsgxvavq3qfgpr,4257124955868,Coincheck (unconfirmed),SegWit,BTCScan,2026-11-28T18:44:28+00:00
+20,1PJiGp2yDLvUgqeBsuZVCBADArNsk6XEiw,4132858287232,Binance coldwallet,Legacy,Mempool.space,2026-11-28T18:44:23+00:00
+21,bc1q0j55cut9nd2c88tnnsfultdx696c8lt6n4n0su,3977797465412,,SegWit,Blockstream,2026-11-28T18:44:32+00:00
+22,bc1qy3uw2kk45uj9vsy52rjfhydm2tnd6hreu8vha3,3948418214217,,SegWit,Blockstream,2026-11-28T18:45:13+00:00
+23,1EoGpcfUVYtLqptk2C8y31brTGfow3PJFM,3943233138112,,Legacy,Mempool.space,2026-11-28T18:44:20+00:00
+24,bc1qa2eu6p5rl9255e3xz7fcgm6snn4wl5kdfh7zpt05qp5fad9dmsys0qjg0e,3819436829111,"Bybit (cold wallet, proof-of-reserves)",SegWit,BTCScan,2026-11-28T18:44:30+00:00
+25,3LQUu4v9z6KNch71j7kbj8GPeAGUo1FW6a,3792707838102,Binance coldwallet,P2SH,Blockstream,2026-11-28T18:44:28+00:00
+26,bc1q7ydrtdn8z62xhslqyqtyt38mm4e2c4h3mxjkug,3600042412913,,SegWit,Blockstream,2026-11-28T18:44:32+00:00
+27,bc1qeh5e4ndkrs9sxw8wed2yce69tkrg7t003rz4vk5jhkaf6knkem4q944qvt,3311662010927,,SegWit,Blockstream,2026-11-28T18:44:40+00:00
+28,bc1qx9t2l3pyny2spqpqlye8svce70nppwtaxwdrp4,3164340239086,Binance Pool,SegWit,Blockstream,2026-11-28T18:44:35+00:00
+29,bc1qws342rlkhszh58rtn35zrw7w076puz83gkcufy,3127700018642,"Deribit (Coinbase Prime Custody, unconfirmed)",SegWit,Blockstream,2026-11-28T18:45:10+00:00
+30,3FHNBLobJnbCTFTVakh5TXmEneyf5PT61B,3127535273631,Binance coldwallet,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+31,12ib7dApVFvg82TXKycWBNpN8kFyiAN1dr,3100007648309,,Legacy,Mempool.space,2026-11-28T18:44:20+00:00
+32,bc1q8taf2eca7pn9wu4czt8fgftqm288xtfxdyt33syzxuexxty733xsszghzk,3080000005496,"Bitfinex (cold wallet, unconfirmed)",SegWit,BTCScan,2026-11-28T18:44:28+00:00
+33,bc1qukw69mjxwp30adfqddv6gcyva26laxz562rhlk,3046660270721,,SegWit,Blockstream,2026-11-28T18:45:10+00:00
+34,12tkqA9xSoowkzoERHMWNKsTey55YEBqkv,2815106024978,,Legacy,Blockstream,2026-11-28T18:44:19+00:00
+35,3FsDiWdG76meMpdCLbVV4dUXhrFyaLrtxL,2724279682045,,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+36,39eYrpgAgDhp4tTjrSb1ppZ5kdAc1ikBYw,2606238498184,,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+37,bc1qcpflj68s3ahy4xajez4d8v3vk28pvf7qte2jmlftvxzfke2u6mqsge3gvh,2581633010710,,SegWit,Blockstream,2026-11-28T18:44:30+00:00
+38,bc1q6h2v33qt0jjvpr2hxxtwhtvdvtn086g0n2qu06,2580326798889,,SegWit,Blockstream,2026-11-28T18:44:32+00:00
+39,bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9,2460804431200,Crypto.com coldwallet,SegWit,BTCScan,2026-11-28T18:44:32+00:00
+40,1N7jWmv63mkMdsYzbNUVHbEYDQfcq1u8Yp,2405175834095,,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+41,15cHRgVrGKz7qp2JL2N5mkB2MCFGLcnHxv,2359950842400,,Legacy,Blockstream,2026-11-28T18:44:19+00:00
+42,bc1qx2x5cqhymfcnjtg902ky6u5t5htmt7fvqztdsm028hkrvxcl4t2sjtpd9l,2103418743734,,SegWit,Blockstream,2026-11-28T18:44:33+00:00
+43,17rm2dvb439dZqyMe2d4D6AQJSgg6yeNRn,2000800459671,,Legacy,BTCScan,2026-11-28T18:44:19+00:00
+44,1PeizMg76Cf96nUQrYg8xuoZWLQozU5zGW,1941443197821,,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+45,3EMVdMehEq5SFipQ5UfbsfMsH223sSz9A9,1788353141221,,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+46,bc1q72nyp6mzxjxm02j7t85pg0pq24684zdj2wuweu,1742793832396,,SegWit,BTCScan,2026-11-28T18:44:28+00:00
+47,bc1qx9n80t5q7tfmutzaj0ramzzzsvtveara68zntc,1638509262799,,SegWit,BTCScan,2026-11-28T18:44:35+00:00
+48,bc1qyt5gsrxp553v9fuwk8gugvspefamdphvf4xwup,1635004524060,,SegWit,BTCScan,2026-11-28T18:44:36+00:00
+49,34HpHYiyQwg69gFmCq2BGHjF1DZnZnBeBP,1630662958750,Binance coldwallet,P2SH,Blockstream,2026-11-28T18:44:25+00:00
+50,38rFtDdFpXc4y6XPbSnNd2UvveEt5Xms2E,1611631675697,,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+51,36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3,1592490139707,,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+52,1GR9qNz7zgtaW5HwwVpEJWMnGWhsbsieCG,1574556221584,,Legacy,Blockstream,2026-11-28T18:44:22+00:00
+53,bc1qsg6x2cvm75xuddn5g0ss9zglaamgz90q8vcp8w,1560181848422,,SegWit,Blockstream,2026-11-28T18:45:10+00:00
+54,bc1qf8kep70t232jtajg2x4r8dhtuvtd7kuea8ve9w02qy5k4wncyl7spmnfme,1527175726808,,SegWit,Blockstream,2026-11-28T18:44:32+00:00
+55,1CNtkWbb4grh8xtb8mhoZ6armNE9PHgzA8,1420138140773,,Legacy,Mempool.space,2026-11-28T18:44:20+00:00
+56,bc1q88zfnu6wjqqpxyaksmc3mcgakwaqt7z68tkw0jx87gdn25fhfkuqy23psm,1404873304769,,SegWit,Blockstream,2026-11-28T18:44:30+00:00
+57,35Uf66xQuAyha4HwACSLEWrjfANiQGvQub,1394291853293,,P2SH,Mempool.space,2026-11-28T19:01:12+00:00
+58,39gUvGynQ7Re3i15G3J2gp9DEB9LnLFPMN,1357728184631,,P2SH,Mempool.space,2026-11-28T18:44:25+00:00
+59,bc1qxuqwdxvvufta6wxdwxp2jut6gkyhtuvjhw8awkzuvw6ac76rznvsuv2796,1333394976289,,SegWit,Blockstream,2026-11-28T18:44:35+00:00
+60,bc1qvrwzs8unvu35kcred2z5ujjef36s5jgf3y6tp8,1310790656906,,SegWit,Blockstream,2026-11-28T18:44:33+00:00
+61,bc1qlt5nm3kflne7rht4alsnzdzad878ld5rcu4na0,1305202219421,,SegWit,BTCScan,2026-11-28T18:44:32+00:00
+62,bc1q4vxn43l44h30nkluqfxd9eckf45vr2awz38lwa,1300302310461,,SegWit,Blockstream,2026-11-28T18:44:28+00:00
+63,bc1qs4z2d3h5je080f74tax92dwg08sf3hylj9vfg3,1293790728578,,SegWit,Blockstream,2026-11-28T18:44:33+00:00
+64,3FM9vDYsN2iuMPKWjAcqgyahdwdrUxhbJ3,1273464331454,OKEx,P2SH,BTCScan,2026-11-28T18:44:26+00:00
+65,3CEPCFAXw1ny5o8uRTWdvpekcJU1tYo6t2,1253310743545,,P2SH,Blockstream,2026-11-28T18:44:25+00:00
+66,bc1q56p075cgup705urqy2w8hwggcf7h7k039afh0g,1242696126983,,SegWit,BTCScan,2026-11-28T18:44:28+00:00
+67,12VuUfQHTGqWDvBzm8TBad1mZBm4hjGEzN,1218434852159,,Legacy,Blockstream,2026-11-28T18:44:19+00:00
+68,bc1qvckrfwcppqkkx83nn0j3k5vlc6pa5a65huykdcnhypf6qtjjweus6zdp2s,1149999957209,,SegWit,Blockstream,2026-11-28T18:45:10+00:00
+69,bc1p6mv2d3rpfhatkv77r6huuurgqyyklxpsnw3090k2qjwqtd6cwkcqzsruxt,1125500000962,,Taproot,Mempool.space,2026-11-28T18:44:28+00:00
+70,1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7,1080299963672,,Legacy,Blockstream,2026-11-28T18:44:25+00:00
+71,1F34duy2eeMz5mSrvFepVzy7Y1rBsnAyWC,1077053731601,,Legacy,Blockstream,2026-11-28T18:44:22+00:00
+72,162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw,1063260772390,,Legacy,Mempool.space,2026-11-28T18:44:20+00:00
+73,bc1qxlth5har0qasqvattsjvgp80st2x402u5shuud,1050000588575,,SegWit,Blockstream,2026-11-28T18:45:13+00:00
+74,bc1qatjx2qc8vxz39m0qdz303z8et2pgmc74xz8km3,1047352994175,,SegWit,Blockstream,2026-11-28T18:44:30+00:00
+75,14FEEMRhaUwMbhf2rA1cFXmS1Zuk9nc9eq,1030634718478,,Legacy,Mempool.space,2026-11-28T18:44:20+00:00
+76,1Q8QR5k32hexiMQnRgkJ6fmmjn5fMWhdv9,1021672081410,Binance Pool,Legacy,Mempool.space,2026-11-28T18:44:25+00:00
+77,1LVYbnSX6f6vE2Zn4zs2oZ4eKyBgzkqaay,1011734485109,,Legacy,Mempool.space,2026-11-28T18:44:23+00:00
+78,bc1qsxdxm0exqdsmnl9ejrz250xqxrxpxkgf5nhhtq,1000174323957,,SegWit,Blockstream,2026-11-28T18:44:33+00:00
+79,1Ki3WTEEqTLPNsN5cGTsMkL2sJ4m5mdCXT,1000002548205,,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+80,1DzsfLRDfbmQM99xm59au2SrTY3YmciBSB,1000001071048,,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+81,1GUfWdZQoo2pQ4BKHsiegxuZPnheY5ueTm,1000000865960,,Legacy,BTCScan,2026-11-28T18:44:23+00:00
+82,12HnxiXEeKUVjQRbMVTytsGWnzHd5LdGCt,1000000775733,,Legacy,Mempool.space,2026-11-28T18:44:21+00:00
+83,17uULjz9moeLyjXHoKNwDRgKzf8ahY3Jia,1000000768779,,Legacy,BTCScan,2026-11-28T18:44:19+00:00
+84,18qNs1yBGGKR8RyErnEF5kegbNUgPfixhS,1000000733144,,Legacy,Blockstream,2026-11-28T18:44:19+00:00
+85,1DP3VYwN6ozHXDDaETbvNFLd86CAXfaewi,1000000612970,,Legacy,Mempool.space,2026-11-28T18:44:21+00:00
+86,1NhJGUJu8rrTwPS4vopsdTqqcK4nAwdLwJ,1000000602736,,Legacy,Mempool.space,2026-11-28T18:44:23+00:00
+87,1MtUMTqtdrpT6Rar5fgWoyrzAevatssej5,1000000593372,,Legacy,Blockstream,2026-11-28T18:44:22+00:00
+88,1MewpRkpcbFdqamPPYc1bXa9AJ189Succy,1000000592612,,Legacy,Mempool.space,2026-11-28T18:44:23+00:00
+89,1H2MXWiSniAgg7ykdXEzPHL6oTH1ic4kP,1000000350439,,Legacy,Blockstream,2026-11-28T18:44:22+00:00
+90,1CY7fykRLWXeSbKB885Kr4KjQxmDdvW923,1000000046482,,Legacy,BTCScan,2026-11-28T18:44:19+00:00
+91,bc1qmcktr3a5977le0dw632ka3agj53eclxgzhzlu5,997251746580,,SegWit,Blockstream,2026-11-28T18:45:10+00:00
+92,bc1q8urxlm2uye3t6nwg0y44sn32p0ynvefxpqseu4,989407828894,,SegWit,Blockstream,2026-11-28T18:44:32+00:00
+93,32qqF3w9W96S6br5x3cR75fgtFZwshjh4X,986099903942,,P2SH,Mempool.space,2026-11-28T19:01:12+00:00
+94,bc1qxkhwkn623l5lg4rx9vx8cujmleaga0eg6wc7p6,979999221794,,SegWit,Blockstream,2026-11-28T18:45:10+00:00
+95,bc1q9d5lq9psmkx9rtgewjgez7csg45faak2cccew8,962100003026,,SegWit,BTCScan,2026-11-28T18:44:30+00:00
+96,bc1qd46j77pkp5vdxraf8tw5l6xs36dlygdx2rt9ly,950000339099,,SegWit,BTCScan,2026-11-28T18:44:30+00:00
+97,bc1qvzgrkefd8v536de2vqhx4d25e5rly7lgk3p2vp,945672735737,,SegWit,BTCScan,2026-11-28T18:44:35+00:00
+98,1P9fAFAsSLRmMu2P7wZ5CXDPRfLSWTy9N8,942478549277,,Legacy,Mempool.space,2026-11-28T18:44:23+00:00
+99,17MWdxfjPYP2PYhdy885QtihfbW181r1rn,934334125389,,Legacy,BTCScan,2026-11-28T18:44:19+00:00
+100,1HLvaTs3zR3oev9ya7Pzp3GB9Gqfg6XYJT,926001680910,,Legacy,Mempool.space,2026-11-28T18:44:20+00:00
