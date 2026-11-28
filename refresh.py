@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a dated, Esplora-checked Top 300 snapshot (standard library only)."""
+"""Build a dated, Esplora-checked Top 500 snapshot (standard library only)."""
 import argparse
 import concurrent.futures as cf,datetime as dt,hashlib,html,json,re,urllib.request
 from activity import HOSTS,get as explorer_get
@@ -9,8 +9,8 @@ CHAIN='https://chainquery.com/lists/rich-list'
 COINLORE='https://www.coinlore.com/coin/bitcoin/richlist/100'
 SOCHAIN="https://sochain.com/btc/rich-list"
 SATOSHIBENCH="https://data.satoshibench.com/snapshots/rich-list.json"
-RANK_LIMIT=300
-SOURCE_DEPTH=400
+RANK_LIMIT=500
+SOURCE_DEPTH=600
 PRICE_URL='https://api.coinbase.com/v2/prices/BTC-USD/spot'
 ADDR=r'(?:bc1[ac-hj-np-z02-9]{25,60}|[13][1-9A-HJ-NP-Za-km-z]{25,34})'
 def get(u, timeout=12):
@@ -28,7 +28,7 @@ def art(s):
  return 'Taproot' if s.startswith('bc1p') else 'SegWit' if s.startswith('bc1q') else 'P2SH' if s.startswith('3') else 'Legacy'
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--source-dir',type=Path,help="Read saved source responses (chainquery.html, coinlore.html, sochain-1.html through sochain-4.html, satoshibench.json)")
+ parser.add_argument('--source-dir',type=Path,help="Read saved source responses (chainquery.html, coinlore.html, sochain-1.html through sochain-6.html, satoshibench.json)")
  parser.add_argument('--balance-cache',type=Path,help='Resume a verification run without losing successful explorer checks')
  parser.add_argument('--out-dir',type=Path,default=ROOT/'docs',help='Snapshot output directory')
  args=parser.parse_args()
@@ -37,14 +37,19 @@ def main():
  labels=parse_chain(source('chainquery.html',CHAIN))
  extra=set(re.findall(r'(?<![A-Za-z0-9])'+ADDR+r'(?![A-Za-z0-9])',source('coinlore.html',COINLORE)))
  if len(extra)<95:raise RuntimeError(f'Not enough CoinLore addresses ({len(extra)})')
- soc=set()
+ soc=set();skipped_sochain=0
  for page in range(1,SOURCE_DEPTH//100+1):
   s=source(f'sochain-{page}.html',SOCHAIN+(f'?page={page}' if page>1 else ''))
-  rows=re.findall(r'<td class="n">([0-9,]+)</td>\s*<td class="a">\s*<a href="/btc/address/('+ADDR+r')"',s)
-  if [int(r.replace(',','')) for r,_ in rows]!=list(range(100*(page-1)+1,100*page+1)):
+  cells=re.findall(r'<td class="n">([0-9,]+)</td>\s*<td class="a">([\s\S]*?)</td>',s)
+  if [int(r.replace(',','')) for r,_ in cells]!=list(range(100*(page-1)+1,100*page+1)):
    raise RuntimeError(f'Incomplete SoChain page {page}')
-  soc.update(a for _,a in rows)
- if len(soc)!=SOURCE_DEPTH:raise RuntimeError("Duplicate SoChain addresses")
+  for rank,cell in cells:
+   found=re.search(r'href="/btc/address/('+ADDR+r')"',cell)
+   if found:soc.add(found[1]);continue
+   if not re.fullmatch(r'\s*<span[^>]*>\s*</span>\s*',cell):
+    raise RuntimeError(f'Unexpected SoChain address cell at rank {rank}')
+   skipped_sochain+=1
+ if len(soc)+skipped_sochain!=SOURCE_DEPTH:raise RuntimeError("Duplicate SoChain addresses")
  sat=json.loads(source('satoshibench.json',SATOSHIBENCH))
  entries=sat['entries'][:SOURCE_DEPTH]
  bench={r['address'] for r in entries}
@@ -91,7 +96,7 @@ def main():
  rows=rows[:RANK_LIMIT]
  if len(rows)!=RANK_LIMIT or rows[-1]['balance_sats']<=0:raise RuntimeError('Invalid ranking')
  rows=[dict(rank=i,**r) for i,r in enumerate(rows,1)]
- snapshot={'schema_version':1,'snapshot_utc':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'started_utc':started,'observed_tip_start':tip_start,'observed_tip_end':tip_end,'candidates_checked':len(candidates),'candidate_source_counts':{'ChainQuery':len(labels),'CoinLore':len(extra),'SoChain':len(soc),'SatoshiBench':len(bench)},'satoshibench_candidate_height':sat['height'],'total_sats':sum(r['balance_sats'] for r in rows),'price_usd':price,'price_utc':price_utc,'price_source':'Coinbase spot','sources':{'ChainQuery':CHAIN,'CoinLore':COINLORE,'SoChain':SOCHAIN,**{f'SoChain page {n}':SOCHAIN+f'?page={n}' for n in range(2,SOURCE_DEPTH//100+1)},'SatoshiBench':SATOSHIBENCH,'Mempool.space':'https://mempool.space/docs/api/rest','Blockstream':'https://github.com/Blockstream/esplora/blob/master/API.md','BTCScan':'https://btcscan.org/','Emzy Esplora':'https://mempool.emzy.de/api/','Bitaroo Esplora':'https://mempool.bitaroo.net/api/','Coinbase spot':PRICE_URL},'addresses':rows}
+ snapshot={'schema_version':1,'snapshot_utc':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'started_utc':started,'observed_tip_start':tip_start,'observed_tip_end':tip_end,'candidates_checked':len(candidates),'candidate_source_counts':{'ChainQuery':len(labels),'CoinLore':len(extra),'SoChain':len(soc),'SatoshiBench':len(bench)},'sochain_blank_address_rows_excluded':skipped_sochain,'satoshibench_candidate_height':sat['height'],'total_sats':sum(r['balance_sats'] for r in rows),'price_usd':price,'price_utc':price_utc,'price_source':'Coinbase spot','sources':{'ChainQuery':CHAIN,'CoinLore':COINLORE,'SoChain':SOCHAIN,**{f'SoChain page {n}':SOCHAIN+f'?page={n}' for n in range(2,SOURCE_DEPTH//100+1)},'SatoshiBench':SATOSHIBENCH,'Mempool.space':'https://mempool.space/docs/api/rest','Blockstream':'https://github.com/Blockstream/esplora/blob/master/API.md','BTCScan':'https://btcscan.org/','Emzy Esplora':'https://mempool.emzy.de/api/','Bitaroo Esplora':'https://mempool.bitaroo.net/api/','Coinbase spot':PRICE_URL},'addresses':rows}
  out=args.out_dir;out.mkdir(parents=True,exist_ok=True)
  (out/'snapshot.json').write_text(json.dumps(snapshot,indent=2)+'\n')
  print(f'Verified {len(candidates)} candidates at tips {tip_start}–{tip_end}. Ranked {RANK_LIMIT} addresses, {snapshot["total_sats"] / 1e8:,.8f} BTC.')
