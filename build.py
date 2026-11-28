@@ -5,13 +5,14 @@ from pathlib import Path
 root=Path(__file__).resolve().parent
 docs=root/'docs'
 data=json.loads((docs/'snapshot.json').read_text())
-rows=data['addresses'];assert len(rows)==100 and data['schema_version']==2
-assert [r['rank'] for r in rows]==list(range(1,101))
-assert len({r['address'] for r in rows})==100
+from refresh import RANK_LIMIT
+rows=data['addresses'];count=len(rows);assert count==RANK_LIMIT and data['schema_version']==2
+assert [r['rank'] for r in rows]==list(range(1,count+1))
+assert len({r['address'] for r in rows})==count
 assert sorted(rows,key=lambda r:(-r['balance_sats'],r['address']))==rows
 assert all(type(r['balance_sats']) is int and r['balance_sats']>0 for r in rows)
 assert data['total_sats']==sum(r['balance_sats'] for r in rows)
-assert data['price_usd']>0 and data['candidates_checked']>=100
+assert data['price_usd']>0 and data['candidates_checked']>=count
 def flags(r):
  assert type(r['ever_spent']) is bool
  assert r['ever_spent']==(r['confirmed_outputs_spent']>0)
@@ -26,13 +27,14 @@ def flags(r):
 for r in rows:flags(r)
 def record(r):
  v={k:r[k] for k in ['rank','address','balance_sats','label','address_type','balance_source','balance_checked_utc','ever_spent','confirmed_outputs_received','confirmed_outputs_spent','activity_source','activity_checked_utc']}
+ v['activity_revalidated_from_utc']=r.get('activity_revalidated_from_utc')
  for kind in ['last_received','last_spent']:
   for k in ['utc','height','txid']:v[f'{kind}_{k}']=(r[kind] or {}).get(k)
  return v
 items=list(map(record,rows));buf=io.StringIO(newline='')
-w=csv.DictWriter(buf,fieldnames=list(items[0]));w.writeheader();w.writerows(items)
+w=csv.DictWriter(buf,fieldnames=list(items[0]),lineterminator='\n');w.writeheader();w.writerows(items)
 snap=lambda x:json.dumps(x,separators=(',',':')).replace('<','\\u003c')
-page=(root/'site.html').read_text().replace('%%CSV%%',snap(buf.getvalue())).replace('%%DATA%%',snap(data))
+page=(root/'site.html').read_text().replace('%%COUNT%%',str(count)).replace('%%CSV%%',snap(buf.getvalue())).replace('%%DATA%%',snap(data))
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)
 print(len(rows),sum(r['ever_spent'] for r in rows),sum(not r['ever_spent'] for r in rows))

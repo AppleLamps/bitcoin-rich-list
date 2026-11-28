@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f6f2">
-<meta name="description" content="A searchable ledger of the 100 largest Bitcoin addresses with confirmed balances, last receipts and last spends.">
+<meta name="description" content="A searchable ledger of the %%COUNT%% largest Bitcoin addresses with confirmed balances, last receipts and last spends.">
 <title>Bitcoin Rich List</title>
 <style>
 :root{color-scheme:light;--paper:#f7f6f2;--ink:#191b19;--muted:#53584f;--border:#d3d5cd;--rule:#282b25;--accent:#a34412;--tint:#eeeee7;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -27,11 +28,11 @@ nav.mast{display:flex;justify-content:space-between;align-items:center;padding:1
 <body><div class="wrap">
 <nav class="mast" aria-label="Site links"><span class="brand"><span class="symbol" aria-hidden="true">₿</span> Bitcoin mainnet</span><a href="#method">Methodology</a></nav>
 <main>
-<header class="intro"><h1>Bitcoin Rich List</h1><p>Top 100 Bitcoin addresses by confirmed balance, with on-chain receipts and spends.</p></header>
+<header class="intro"><h1>Bitcoin Rich List</h1><p>Top %%COUNT%% Bitcoin addresses by confirmed balance, with on-chain receipts and spends.</p></header>
 <section class="figures" aria-label="Ledger totals">
 <div class="figure"><span>Combined balance</span><b><span id="total" style="display:inline;color:inherit;font:inherit"></span> <small>BTC</small></b><span id="total-usd"></span></div>
 <div class="figure"><span>Never spent</span><b id="unspent-count"></b><span>Addresses with no confirmed spend</span></div>
-<div class="figure"><span>Smallest ranked balance</span><b id="min"></b><span>Address ranked #100</span></div>
+<div class="figure"><span>Smallest ranked balance</span><b id="min"></b><span>Address ranked #%%COUNT%%</span></div>
 </section>
 <section aria-labelledby="rank-heading">
 <div class="section-top"><h2 id="rank-heading" tabindex="-1">Address ledger</h2><div class="exports"><a id="csv" href="bitcoin-rich-list.csv" download>CSV ↓</a><a id="json" href="snapshot.json" download>JSON ↓</a></div></div>
@@ -44,13 +45,13 @@ nav.mast{display:flex;justify-content:space-between;align-items:center;padding:1
 <thead role="rowgroup"><tr role="row"><th class="rank-col" scope="col">Rank</th><th scope="col">Address</th><th class="balance-col" scope="col" id="bal-head">Balance (BTC)</th><th class="date-col" scope="col">Last received</th><th class="date-col" scope="col">Last spent</th><th class="action-col" scope="col"><span class="vh">Copy address</span></th></tr></thead>
 <tbody id="rows" role="rowgroup"></tbody></table>
 <div id="empty" hidden>No addresses match. <button class="control" id="reset">Clear filters</button></div>
-<noscript><p>JavaScript is off. Download CSV or JSON to see all 100 ranks and their activity.</p></noscript>
+<noscript><p>JavaScript is off. Download CSV or JSON to see all %%COUNT%% ranks and their activity.</p></noscript>
 <div class="pagination" id="pagination" aria-label="Pages"><button class="control" id="prev">← Previous</button><span id="page"></span><button class="control" id="next">Next →</button></div>
 </section>
 <details class="notes" id="method"><summary>How the balances and dates are measured</summary>
-<p>The published balance snapshot ranks confirmed satoshis in a pool of <strong id="candidates"></strong> candidate addresses from <a href="https://chainquery.com/lists/rich-list">ChainQuery</a>, <a href="https://www.coinlore.com/coin/bitcoin/richlist/100">CoinLore</a> and <a href="https://sochain.com/btc/rich-list">SoChain</a>. It is not an enumeration of all Bitcoin UTXOs. Labels are ChainQuery attributions, not proof of ownership. An address is not a person.</p>
+<p>The published balance snapshot ranks confirmed satoshis in a pool of <strong id="candidates"></strong> candidate addresses from <a href="https://chainquery.com/lists/rich-list">ChainQuery</a>, <a href="https://www.coinlore.com/coin/bitcoin/richlist/100">CoinLore</a>, <a href="https://sochain.com/btc/rich-list">SoChain</a> and <a href="https://satoshibench.com/explore/rich-list/">SatoshiBench</a>. It is not an enumeration of all Bitcoin UTXOs. Labels are ChainQuery attributions, not proof of ownership. An address is not a person.</p>
 <p><strong>Last received</strong> is the newest confirmed transaction with an output paying the address. <strong>Last spent</strong> is the newest confirmed transaction spending an output from it. An address can receive and spend in the same transaction. <strong>Never spent</strong> means no confirmed output from that address has been spent; it does not identify an owner or imply that the coins are lost.</p>
-<p>Dates use the associated block’s UTC timestamp. The date links open the transactions. The activity scan excludes mempool transactions and is separate from the balance snapshot. USD uses the price fixed at <span id="price-time"></span>. Exact satoshis, UTC times, block heights and transaction IDs are in the data exports.</p></details>
+<p>Dates use the associated block’s UTC timestamp. The date links open the transactions. The activity scan excludes mempool transactions and is separate from the balance snapshot. USD uses the <a href="https://api.coinbase.com/v2/prices/BTC-USD/spot">Coinbase spot quote</a> checked at <span id="price-time"></span>. Exact satoshis, UTC times, block heights and transaction IDs are in the data exports.</p></details>
 </main><footer class="footer"><span>Bitcoin Rich List · Confirmed activity only</span><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
 <div class="toast" id="toast" role="status" hidden></div></div>
 <script type="application/json" id="snapshot">%%DATA%%</script>
@@ -72,7 +73,7 @@ function aLink(text,href,cls){const a=node("a",text,cls);a.href=href;a.target="_
 function timeLink(value){const t=node("time",formatDay(value.utc));t.dateTime=value.utc;const a=aLink(undefined,"https://mempool.space/tx/"+value.txid);a.title=moment.format(new Date(value.utc))+" UTC · block "+whole.format(value.height);a.append(t);return a;}
 function dateText(id,utc){el(id).dateTime=utc;el(id).title=moment.format(new Date(utc))+" UTC";text(id,formatDay(utc));}
 text("total",whole.format(data.total_sats/1e8));text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
-text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / 100");text("min",whole.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");
+text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / "+whole.format(data.addresses.length));text("min",whole.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");
 dateText("stamp",data.snapshot_utc);dateText("activity-stamp",data.activity_snapshot_utc);text("price-time",moment.format(new Date(data.price_utc))+" UTC");text("candidates",whole.format(data.candidates_checked));
 let page=1, unit="btc", timer;
 function toast(s){el("toast").hidden=false;text("toast",s);clearTimeout(timer);timer=setTimeout(()=>el("toast").hidden=true,2000);}

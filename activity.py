@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Collect verified latest confirmed address receipts/spends; resumable per-address."""
-import csv, concurrent.futures as cf, datetime as dt, hashlib, json, re, subprocess, threading, time, sys
+import argparse, concurrent.futures as cf, datetime as dt, hashlib, json, re, subprocess, threading, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 HOSTS=['https://mempool.space/api/','https://blockstream.info/api/','https://btcscan.org/api/']
@@ -30,14 +30,24 @@ def event(tx):
 def sides(tx,a):
  return (any(p.get('scriptpubkey_address')==a for p in tx['vout']),
          any((t.get('prevout') or {}).get('scriptpubkey_address')==a for t in tx['vin']))
-def analyze(a,cache):
+def analyze(a,cache,previous,stable_height):
  f=cache/(a+'.json')
  if f.exists():return json.loads(f.read_text())
  pref=int(hashlib.sha256(a.encode()).hexdigest(),16)%len(HOSTS)
  p,i=get('address/'+a,pref);assert p['address']==a
  s=p['chain_stats'];fcount=s['funded_txo_count'];scount=s['spent_txo_count'];assert fcount>0 and scount>=0
- found=[None,None];cursor='';samples=0;seen=set();hprev=10**9
- while True:
+ old=previous.get(a)
+ # A side's cumulative count can only grow on a common chain. Reuse
+ # previously verified events for unchanged sides well below the old tip.
+ def unchanged(count_key,event_key,count):
+  if not old or old[count_key]!=count:return False
+  event=old[event_key]
+  return (event is None and count==0) or (event is not None and event['height']<=stable_height)
+ same_receipt=unchanged('confirmed_outputs_received','last_received',fcount)
+ same_spend=unchanged('confirmed_outputs_spent','last_spent',scount)
+ found=[old['last_received'] if same_receipt else None,old['last_spent'] if same_spend else None]
+ cursor='';samples=0;seen=set();hprev=10**9
+ while not (found[0] and (found[1] or not scount)):
   txs,i=get('address/'+a+'/txs/chain'+('/'+cursor if cursor else ''),i)
   assert isinstance(txs,list) and txs,(a,cursor,'history incomplete')
   samples+=1
@@ -52,22 +62,33 @@ def analyze(a,cache):
   if samples>=300:raise RuntimeError('History scan exceeded 300 pages: '+a)
  assert bool(found[1])==bool(scount),(a,scount)
  r={'address':a,'ever_spent':scount>0,'confirmed_outputs_received':fcount,'confirmed_outputs_spent':scount,'last_received':found[0],'last_spent':found[1],'activity_checked_utc':stamp(),'activity_source':HOSTS[i].split('/')[2],'history_pages_checked':samples}
+ if same_receipt or same_spend:r['activity_revalidated_from_utc']=old['activity_checked_utc']
  f.write_text(json.dumps(r)+'\n')
  return r
 def main():
- cache=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'activity-cache'
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('cache',type=Path,nargs='?',default=ROOT/'activity-cache')
+ parser.add_argument('--previous',type=Path,help='Revalidate unchanged confirmed activity from an earlier snapshot')
+ args=parser.parse_args()
+ cache=args.cache
+ previous={};stable_height=-1
+ if args.previous:
+  old=json.loads(args.previous.read_text())
+  tip,_=get('blocks/tip/height',1,plain=True)
+  stable_height=min(int(tip),old['activity_observed_tip'])-12
+  previous={r['address']:r for r in old['addresses']}
  cache.mkdir(exist_ok=True,parents=True)
  path=ROOT/'docs'/'snapshot.json'; d=json.loads(path.read_text());a=[r['address'] for r in d['addresses']]
  res={}; errors={}
  with cf.ThreadPoolExecutor(max_workers=12) as ex:
-  fut={ex.submit(analyze,k,cache):k for k in a}
+  fut={ex.submit(analyze,k,cache,previous,stable_height):k for k in a}
   for n,f in enumerate(cf.as_completed(fut),1):
    k=fut[f]
    try:res[k]=f.result()
    except Exception as e:errors[k]=str(e);print('ERROR',k,str(e),flush=True)
    if n%10==0:print(n,'/',len(a),'checked;',len(errors),'errors',flush=True)
  if errors:raise RuntimeError(json.dumps(errors))
- tip,i=get('blocks/tip/height',0,plain=True)
+ tip,i=get('blocks/tip/height',1,plain=True)
  for row in d['addresses']:row.update({k:v for k,v in res[row['address']].items() if k!='address'})
  d['activity_snapshot_utc']=max(x['activity_checked_utc'] for x in res.values());d['activity_started_utc']=min(x['activity_checked_utc'] for x in res.values())
  d['activity_observed_tip']=int(tip);d['schema_version']=2
