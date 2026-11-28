@@ -3,39 +3,90 @@
 <head>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#f0ede3">
 <meta name="description" content="A searchable ledger of the %%COUNT%% largest Bitcoin addresses with confirmed balances, last receipts and last spends.">
 <title>Bitcoin Rich List</title>
 <style>
-:root{color-scheme:light;--paper:#f7f6f2;--ink:#191b19;--muted:#53584f;--border:#d3d5cd;--rule:#282b25;--accent:#a34412;--tint:#eeeee7;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+:root{color-scheme:light;--paper:#f0ede3;--ink:#211f19;--muted:#5c574a;--line:#b5ae9f;--oxide:#9e301a;--mono:"Courier New",monospace;--sans:system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}strong{font-weight:650}.wrap{width:min(100% - 60px,1192px);margin:auto}
-nav.mast{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule);gap:10px}.brand{font-size:.78rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase}.symbol{color:var(--accent);font-size:1.12rem;margin-right:.28rem;vertical-align:-.03em}.mast a{font-size:.82rem}
-.intro{padding:33px 0 23px}.intro h1{font:normal clamp(3.1rem,7.2vw,6.1rem)/.96 Georgia,"Times New Roman",serif;letter-spacing:-.062em;margin:0 0 12px}.intro p{max-width:57ch;margin:0;color:var(--muted);font-size:1rem}
-.figures{display:grid;grid-template-columns:1.2fr 1.05fr 1fr;border-block:1px solid var(--border);margin:0 0 26px}.figure{padding:12px 12px 12px 0;min-width:0}.figure+.figure{padding-left:18px;border-left:1px solid var(--border)}.figure span{color:var(--muted);font-size:.75rem;display:block}.figure b{display:block;font:650 clamp(1.1rem,2.5vw,1.65rem)/1.28 var(--mono);letter-spacing:-.055em;margin-block:2px}.figure b small{font:600 .65em var(--sans);letter-spacing:0}
-.section-top{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}.section-top h2{margin:0;font:normal 1.8rem/1.15 Georgia,serif;letter-spacing:-.032em}.exports{display:flex;gap:12px;font-size:.82rem;font-weight:600}.exports a{padding-block:8px}
-.tools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(135px,0.48fr) minmax(135px,.48fr) auto;gap:10px;align-items:end;margin:12px 0 9px}.field{display:grid;gap:4px;font-size:.75rem;font-weight:650}.control,input,select{min-height:42px;border:1px solid #aeb1a8;border-radius:3px;background:transparent;padding:6px 10px;min-width:0}.field input,.field select{width:100%;font-size:.91rem;font-weight:400}.switch{display:flex;border:1px solid #aeb1a8;border-radius:3px;align-self:end}.switch button{border:0;min-height:40px;padding:6px 12px;background:transparent;font-size:.82rem;font-weight:650}.switch [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.summary{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;color:var(--muted);font-size:.74rem;margin:0 0 9px}.summary p{margin:0}.summary time{white-space:nowrap}
-.table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}.table th{border-block:1px solid var(--rule);font-size:.76rem;color:var(--muted);font-weight:700;padding:9px 8px;vertical-align:bottom}.table td{padding:13px 8px;border-bottom:1px solid var(--border);vertical-align:top}.table th:first-child,.table td:first-child{padding-left:0}.table th:last-child,.table td:last-child{padding-right:0}.table tbody tr:hover{background:#efefe9}.rank-col{width:5.5%}.balance-col{width:17.5%;text-align:right}.date-col{width:13%}.action-col{width:7%}.addr{font: .82rem/1.4 var(--mono);overflow-wrap:anywhere}.row-note{display:block;margin-top:3px;color:var(--muted);font-size:.72rem}.balance{font:650 .87rem/1.55 var(--mono);text-align:right;white-space:nowrap}.dates{font-size:.82rem;white-space:nowrap}.never{font-weight:650;color:var(--ink)}.copy{border:1px solid #aaada4;border-radius:3px;background:transparent;font-size:.72rem;padding:3px 7px;min-width:49px;min-height:34px}.copy:hover,.control:hover{background:var(--tint)}.rank-cell{font: .9rem/1.45 var(--mono);color:var(--muted)}.mobile-key{display:none}
-#empty{margin:0;padding:30px 0;text-align:center;border-bottom:1px solid var(--border);color:var(--muted)}.pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:13px;margin:13px 0 26px}.pagination button[disabled]{opacity:.45;cursor:default}.pagination span{min-width:85px;text-align:center;font-size:.8rem}
-.notes{margin:25px 0 28px;padding:13px 0;border-block:1px solid var(--border);font-size:.86rem;color:var(--muted)}.notes summary{cursor:pointer;font-weight:650;color:var(--ink)}.notes p{max-width:81ch}.footer{font-size:.77rem;color:var(--muted);padding-bottom:24px;display:flex;justify-content:space-between;gap:10px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 15px;background:var(--ink);color:var(--paper);border-radius:3px;font-size:.84rem;box-shadow:0 2px 10px #0003}.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:920px){.wrap{width:calc(100% - 36px)}.date-col{width:14.3%}.balance-col{width:18%}.action-col{width:8%}.table th,.table td{padding-inline:6px}}
-@media(max-width:700px){.pagination{gap:6px}.pagination span{min-width:0;padding-inline:2px}.pagination button{min-height:44px;padding-inline:7px;font-size:.82rem}.wrap{width:calc(100% - 28px)}.intro{padding:26px 0 20px}.intro h1{font-size:clamp(2.85rem,10vw,4.5rem)}.intro p{font-size:.91rem}.figures{grid-template-columns:1fr 1fr;margin-bottom:18px}.figure:first-child{grid-column:1/-1;border-bottom:1px solid var(--border)}.figure:nth-child(2){padding-left:0;border-left:0}.figure b{font-size:1.18rem}.figure{padding-block:9px}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}.field:first-child{grid-column:1/-1}.field input,.field select{font-size:16px}.field select{padding-inline:5px}.switch button{padding-inline:7px}.summary{font-size:.71rem}.table,.table tbody{display:block}.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.table tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;padding:12px 0;border-top:1px solid var(--border)}.table tbody tr:first-child{border-top-color:var(--rule)}.table tbody tr:last-child{border-bottom:1px solid var(--border)}.table td,.table td:first-child,.table td:last-child{padding:0;border:0;min-width:0}.table tbody tr>td:nth-child(1){grid-column:1;grid-row:1}.table tbody tr>td:nth-child(2){grid-column:1/-1;grid-row:2}.table tbody tr>td:nth-child(3){grid-column:3;grid-row:1}.table tbody tr>td:nth-child(4){grid-column:1/3;grid-row:3}.table tbody tr>td:nth-child(5){grid-column:3;grid-row:3}.table tbody tr>td:nth-child(6){grid-column:3;grid-row:2;justify-self:end}.addr{max-width:calc(100% - 64px);display:block;line-height:1.35}.row-note{max-width:calc(100% - 64px)}.mobile-key{display:block;font-size:.7rem;color:var(--muted);font-weight:650}.copy{min-height:40px}.dates{align-self:start}.balance{font-size:.92rem}.footer{flex-wrap:wrap}}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans)}
+[hidden]{display:none!important}a{color:inherit;text-underline-offset:.2em}a:hover{color:var(--oxide)}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:3px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.46}
+.wrap{max-width:1400px;margin:auto;padding-inline:clamp(14px,4vw,64px)}
+.mast{border-block:7px solid var(--ink);border-bottom-width:1px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;margin-top:20px}
+.imprint,.mast a,.eyebrow,.summary,.folio h2,.folio-note,.pagination span,.footer,.issue,.receipt dt{font:700 .72rem/1.35 var(--mono);text-transform:uppercase;letter-spacing:.045em}
+.mast a{display:inline-flex;align-items:center;min-height:32px}
+.imprint b{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--ink);font:700 1.13rem var(--serif);margin-right:7px}
+.lintel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,62px);align-items:end;border-bottom:4px double var(--ink);padding:22px 0 21px}
+.eyebrow{margin:0 0 8px;color:var(--oxide)}h1{text-wrap:balance;font:700 clamp(2.75rem,5.8vw,5.9rem)/.88 var(--serif);letter-spacing:-.073em;margin:0}
+.subtitle{font:italic 1rem/1.3 var(--serif);margin:12px 0 0;color:var(--muted)}
+.profile{min-width:0;margin:0;align-self:end;color:var(--oxide)}
+.profile svg{display:block;width:100%;height:63px;overflow:visible}
+.profile figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:6px;font:700 .65rem/1.25 var(--mono);text-transform:uppercase;color:var(--muted)}
+.layout{display:grid;grid-template-columns:155px minmax(0,1fr);gap:clamp(16px,3vw,42px);align-items:start;margin-top:18px}
+.folio{border-top:4px solid var(--oxide);padding:8px 0 0;position:sticky;top:12px}
+.folio h2{font-size:.9rem;margin:0 0 2px}.folio-note{color:var(--muted);margin:0 0 10px;font-weight:400;letter-spacing:0}
+.folio-buttons{display:grid}.tab{display:grid;grid-template-columns:2.3rem 1fr;gap:5px;text-align:left;align-items:center;width:100%;padding:7px 6px;min-height:34px;border:0;border-bottom:1px solid var(--line);background:none;font:700 .81rem var(--mono)}
+.tab small{font:inherit;color:var(--muted)}.tab:hover,.tab:focus-visible{background:#e2dbca}
+.tab[aria-current=page]{background:var(--oxide);color:#fff}.tab[aria-current=page] small{color:#fff}
+.jump{display:none}.receipt{border-top:1px solid var(--ink);margin:19px 0 0;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 24px}.receipt div{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px}
+.receipt dt{color:var(--muted)}.receipt dd{margin:0;font:700 .83rem var(--mono)}
+.ledger{min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.topline h2{font:700 1.6rem/1 var(--serif);letter-spacing:-.03em;margin:0}.exports{display:flex;gap:12px;font:700 .77rem var(--mono)}
+.exports a{padding-block:9px}.tools{display:grid;grid-template-columns:minmax(160px,1fr) minmax(118px,.55fr) minmax(118px,.55fr) auto;gap:8px;align-items:end;margin:9px 0 10px}
+.field{display:grid;gap:3px;font:700 .71rem var(--mono);text-transform:uppercase;min-width:0}
+.control,input,select{min-height:41px;border:1px solid #736d5e;border-radius:0;background:transparent;padding:7px 8px;min-width:0}
+.field input,.field select{width:100%;font:400 .87rem var(--sans);text-transform:none}.field input::placeholder{color:var(--muted)}
+.switch{display:flex;border:1px solid var(--ink)}.switch button{border:0;min-height:39px;padding:5px 9px;background:transparent;font:700 .78rem var(--mono)}
+.switch [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.summary{display:flex;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;color:var(--muted);margin:0 0 7px}.summary p{margin:0}.summary time{white-space:nowrap}
+.table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.table th{background:var(--ink);color:var(--paper);font:700 .72rem/1.2 var(--mono);text-transform:uppercase;padding:9px 7px}
+.table td{padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.table tbody tr:hover,.table tbody tr:focus-within{background:#e8e1d1}
+.rank-col{width:7%}.balance-col{width:18%;text-align:right}.date-col{width:13%}.action-col{width:7%}
+.rank-cell{font:700 1.02rem/1.25 var(--serif);color:var(--oxide)}
+.addr{font:700 .84rem/1.35 var(--mono);overflow-wrap:anywhere;text-decoration-thickness:1px;text-decoration-color:#9b9282}
+.row-note{display:block;margin-top:2px;color:var(--muted);font-size:.69rem;overflow-wrap:anywhere}
+.balance{font:700 .9rem/1.4 var(--mono);text-align:right;white-space:nowrap}
+.dates{font-size:.76rem;white-space:nowrap}.dates a{text-decoration-color:#8c806e}
+.never{font:italic 700 .86rem var(--serif);color:var(--oxide)}
+.copy{border:1px solid transparent;background:none;font:700 .71rem var(--mono);padding:4px 2px;min-height:29px;text-decoration:underline;text-underline-offset:.2em}
+.copy:hover,.control:hover:not(:disabled){background:#ddd4c0}.mobile-key{display:none}
+#empty{text-align:center;padding:22px;border-bottom:1px solid var(--line)}.pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:4px double var(--ink)}
+.pagination button{font:700 .77rem var(--mono)}.page-actions{display:flex;gap:5px}
+.notes{margin:21px 0 11px;border-block:1px solid var(--line);padding:10px 0;font-size:.85rem;color:var(--muted)}
+.notes summary{cursor:pointer;font-weight:650;color:var(--ink)}.notes p{max-width:80ch}.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 0 23px;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:9px 14px;background:var(--ink);color:var(--paper);font:.85rem var(--mono);z-index:2}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1060px){.layout{grid-template-columns:115px minmax(0,1fr);gap:16px}.tab{grid-template-columns:1.7rem 1fr}.action-col{width:8%}.balance-col{width:20%}.date-col{width:14%}}
+@media(max-width:850px){.layout{display:block}.folio{display:flex;position:static;align-items:center;justify-content:space-between;gap:10px;border-top:0;border-bottom:1px solid var(--line);padding:0 0 9px;margin-bottom:13px}.folio-buttons,.folio-note{display:none}.jump{display:block;width:min(58%,180px);min-height:44px;font:700 .84rem var(--mono)}.mast{margin-top:12px}}
+@media(max-width:680px){.lintel{grid-template-columns:1fr;gap:12px;padding:16px 0 12px}.profile svg{height:42px}.subtitle{margin-top:9px}.mast{padding:6px 0}.layout{margin-top:9px}
+.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}.field:first-child{grid-column:1/-1}.field input,.field select{font-size:16px}.field select{padding-inline:3px}.switch button{padding-inline:6px}
+.summary{font-size:.65rem}.table,.table tbody{display:block}.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;padding:10px 2px;border-top:1px solid var(--line)}
+.table tbody tr:first-child{border-top:2px solid var(--ink)}.table tbody tr:last-child{border-bottom:1px solid var(--line)}
+.table td{padding:0;border:0;min-width:0}.table tbody tr>td:nth-child(1){grid-column:1;grid-row:1}.table tbody tr>td:nth-child(2){grid-column:1/-1;grid-row:2;padding-inline-end:55px}.table tbody tr>td:nth-child(3){grid-column:2;grid-row:1}.table tbody tr>td:nth-child(4){grid-column:1;grid-row:3}.table tbody tr>td:nth-child(5){grid-column:2;grid-row:3}.table tbody tr>td:nth-child(6){grid-column:2;grid-row:2;justify-self:end}
+.mobile-key{display:block;font:700 .66rem var(--mono);text-transform:uppercase;color:var(--muted)}.rank-cell{font-size:1.12rem}.addr{display:block}.copy{min-height:40px;padding-inline:4px}.pagination button{min-height:44px;padding-inline:5px}.pagination span{font-size:.66rem}}
 </style>
 </head>
 <body><div class="wrap">
-<nav class="mast" aria-label="Site links"><span class="brand"><span class="symbol" aria-hidden="true">₿</span> Bitcoin mainnet</span><a href="#method">Methodology</a></nav>
+<nav class="mast" aria-label="Site links"><span class="imprint"><b aria-hidden="true">₿</b> Bitcoin mainnet</span><a href="#method">Sources &amp; method ↘</a></nav>
 <main>
-<header class="intro"><h1>Bitcoin Rich List</h1><p>Top %%COUNT%% Bitcoin addresses by confirmed balance, with on-chain receipts and spends.</p></header>
-<section class="figures" aria-label="Ledger totals">
-<div class="figure"><span>Combined balance</span><b><span id="total" style="display:inline;color:inherit;font:inherit"></span> <small>BTC</small></b><span id="total-usd"></span></div>
-<div class="figure"><span>Never spent</span><b id="unspent-count"></b><span>Addresses with no confirmed spend</span></div>
-<div class="figure"><span>Smallest ranked balance</span><b id="min"></b><span>Address ranked #%%COUNT%%</span></div>
-</section>
-<section aria-labelledby="rank-heading">
-<div class="section-top"><h2 id="rank-heading" tabindex="-1">Address ledger</h2><div class="exports"><a id="csv" href="bitcoin-rich-list.csv" download>CSV ↓</a><a id="json" href="snapshot.json" download>JSON ↓</a></div></div>
+<header class="lintel">
+<div><p class="eyebrow">Address register&nbsp; / &nbsp;Block <span id="block">—</span></p><h1>Bitcoin Rich List</h1><p class="subtitle">The %%COUNT%% largest addresses, ranked by confirmed BTC balance.</p></div>
+<figure class="profile"><svg id="profile" viewBox="0 0 600 64" preserveAspectRatio="none" role="img" aria-label="One mark per address, ordered by balance. Height shows the logarithm of its Bitcoin balance."></svg><figcaption><span>№ 001</span><span>Balance by rank · log scale</span><span>№ %%COUNT%%</span></figcaption></figure>
+</header>
+<div class="layout">
+<aside class="folio" aria-labelledby="folio-heading"><div><h2 id="folio-heading">Page index</h2><p class="folio-note" id="index-note">Rank ranges</p></div>
+<nav id="folio-buttons" class="folio-buttons" aria-label="Jump to page"></nav>
+<select id="jump" class="jump" aria-label="Jump to page"></select>
+
+</aside>
+<section class="ledger" aria-labelledby="rank-heading">
+<div class="topline"><h2 id="rank-heading" tabindex="-1">Address register</h2><div class="exports"><a id="csv" href="bitcoin-rich-list.csv" download>CSV ↓</a><a id="json" href="snapshot.json" download>JSON ↓</a></div></div>
 <div class="tools"><label class="field" for="search">Search<input type="search" id="search" placeholder="Address, label, type, or rank" autocomplete="off" spellcheck="false"></label>
 <label class="field" for="filter">Spend history<select id="filter"><option value="">All addresses</option><option value="never">Never spent</option><option value="spent">Has spent</option></select></label>
 <label class="field" for="sort">Sort by<select id="sort"><option value="rank">Balance rank</option><option value="received">Last received</option><option value="spent">Last spent</option></select></label>
@@ -46,13 +97,14 @@ nav.mast{display:flex;justify-content:space-between;align-items:center;padding:1
 <tbody id="rows" role="rowgroup"></tbody></table>
 <div id="empty" hidden>No addresses match. <button class="control" id="reset">Clear filters</button></div>
 <noscript><p>JavaScript is off. Download CSV or JSON to see all %%COUNT%% ranks and their activity.</p></noscript>
-<nav class="pagination" id="pagination" aria-label="Pages"><button type="button" class="control" id="prev">← Previous</button><span id="page"></span><button type="button" class="control" id="next">Next →</button><button type="button" class="control" id="last">Last page</button></nav>
-</section>
+<nav class="pagination" id="pagination" aria-label="Pages"><button type="button" class="control" id="prev">← Previous</button><span id="page"></span><div class="page-actions"><button type="button" class="control" id="next">Next →</button><button type="button" class="control" id="last">Last page</button></div></nav>
+</section></div>
+<dl class="receipt" aria-label="Snapshot totals"><div><dt>Total on list</dt><dd id="total"></dd><dd id="total-usd"></dd></div><div><dt>Never spent</dt><dd id="unspent-count"></dd></div><div><dt>Smallest balance</dt><dd id="min"></dd></div></dl>
 <details class="notes" id="method"><summary>How the balances and dates are measured</summary>
 <p>The published balance snapshot ranks confirmed satoshis in a pool of <strong id="candidates"></strong> candidate addresses from <a href="https://chainquery.com/lists/rich-list">ChainQuery</a>, <a href="https://www.coinlore.com/coin/bitcoin/richlist/100">CoinLore</a>, <a href="https://sochain.com/btc/rich-list">SoChain</a> and <a href="https://satoshibench.com/explore/rich-list/">SatoshiBench</a>. It is not an enumeration of all Bitcoin UTXOs. Labels are ChainQuery attributions, not proof of ownership. An address is not a person.</p>
 <p><strong>Last received</strong> is the newest confirmed transaction with an output paying the address. <strong>Last spent</strong> is the newest confirmed transaction spending an output from it. An address can receive and spend in the same transaction. <strong>Never spent</strong> means no confirmed output from that address has been spent; it does not identify an owner or imply that the coins are lost.</p>
 <p>Dates use the associated block’s UTC timestamp. The date links open the transactions. The activity scan excludes mempool transactions and is separate from the balance snapshot. USD uses the <a href="https://api.coinbase.com/v2/prices/BTC-USD/spot">Coinbase spot quote</a> checked at <span id="price-time"></span>. Exact satoshis, UTC times, block heights and transaction IDs are in the data exports.</p></details>
-</main><footer class="footer"><span>Bitcoin Rich List · Confirmed activity only</span><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
+</main><footer class="footer"><span>Bitcoin Rich List / Confirmed activity only</span><a href="https://github.com/AppleLamps/bitcoin-rich-list">Source on GitHub</a></footer>
 <div class="toast" id="toast" role="status" hidden></div></div>
 <script type="application/json" id="snapshot">%%DATA%%</script>
 <script type="application/json" id="csv-inline">%%CSV%%</script>
@@ -72,10 +124,47 @@ function node(tag,s,klass){const x=document.createElement(tag);if(s!==undefined)
 function aLink(text,href,cls){const a=node("a",text,cls);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
 function timeLink(value){const t=node("time",formatDay(value.utc));t.dateTime=value.utc;const a=aLink(undefined,"https://mempool.space/tx/"+value.txid);a.title=moment.format(new Date(value.utc))+" UTC · block "+whole.format(value.height);a.append(t);return a;}
 function dateText(id,utc){el(id).dateTime=utc;el(id).title=moment.format(new Date(utc))+" UTC";text(id,formatDay(utc));}
-text("total",whole.format(data.total_sats/1e8));text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
+text("block",whole.format(data.observed_tip_end));
+text("total",whole.format(data.total_sats/1e8)+" BTC");text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
 text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / "+whole.format(data.addresses.length));text("min",whole.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");
 dateText("stamp",data.snapshot_utc);dateText("activity-stamp",data.activity_snapshot_utc);text("price-time",moment.format(new Date(data.price_utc))+" UTC");text("candidates",whole.format(data.candidates_checked));
-let page=1, pageCount=1, unit="btc", timer;
+const PER_PAGE=25;
+const pad=n=>String(n).padStart(3,"0");
+const svg=(tag,attrs)=>{const x=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);return x;};
+function drawProfile(){
+ const max=Math.log(data.addresses[0].balance_sats),base=Math.log(data.addresses.at(-1).balance_sats*.75),step=600/data.addresses.length;
+ const groups=[];
+ data.addresses.forEach((r,i)=>{
+  const h=6+54*(Math.log(r.balance_sats)-base)/(max-base);
+  const group=Math.floor(i/PER_PAGE);groups[group]=(groups[group]||"")+"M"+((i+.5)*step).toFixed(2)+" 63v-"+h.toFixed(2);
+ });
+ groups.forEach((d,i)=>el("profile").append(svg("path",{d,fill:"none",stroke:"currentColor","stroke-width":Math.min(1.25,step*.65),opacity:i%2?.52:1})));
+}
+drawProfile();
+let page=1, pageCount=1, unit="btc", timer, lastIndexKey="";
+function pageIndex(matches, ranked){
+ const key=page+"/"+ranked+"/"+matches.map(r=>r.rank).join(",");
+ if(key===lastIndexKey)return;
+ lastIndexKey=key;
+ el("folio-buttons").hidden=matches.length===0;
+ el("jump").hidden=matches.length===0;
+ text("index-note",ranked?"Rank ranges":"Result ranges");
+ const buttons=document.createDocumentFragment(),options=document.createDocumentFragment();
+ for(let i=1;i<=pageCount;i++){
+  const start=(i-1)*PER_PAGE,end=Math.min(i*PER_PAGE,matches.length);
+  if(!end)break;
+  const a=ranked?matches[start].rank:start+1,b=ranked?matches[end-1].rank:end;
+  const range=pad(a)+"–"+pad(b),num=String(i).padStart(2,"0");
+  const button=node("button",undefined,"tab");button.type="button";
+  button.append(node("small",num),node("span",range));
+  button.setAttribute("aria-label","Page "+i+", "+(ranked?"ranks ":"results ")+a+" to "+b);
+  if(i===page)button.setAttribute("aria-current","page");
+  button.addEventListener("click",()=>go(i));buttons.append(button);
+  const option=node("option",num+" / "+range);option.value=String(i);options.append(option);
+ }
+ el("folio-buttons").replaceChildren(buttons);
+ el("jump").replaceChildren(options);el("jump").value=String(page);
+}
 function toast(s){el("toast").hidden=false;text("toast",s);clearTimeout(timer);timer=setTimeout(()=>el("toast").hidden=true,2000);}
 async function copy(str){
  try{await navigator.clipboard.writeText(str);toast("Address copied");}
@@ -85,8 +174,8 @@ function render(){
  const q=el("search").value.trim().toLowerCase(),f=el("filter").value,s=el("sort").value;
  const rnk=q.match(/^#?(\d{1,3})$/);const matches=data.addresses.filter(r=>(!f||(f==="spent")===r.ever_spent)&&(!q||(rnk?Number(rnk[1])===r.rank:[r.address,r.label||"",r.address_type].some(x=>x.toLowerCase().includes(q)))));
  if(s!=="rank"){const key=s==="received"?"last_received":"last_spent";matches.sort((a,b)=>(b[key]?.height??-1)-(a[key]?.height??-1)||(b[key]?.utc??"").localeCompare(a[key]?.utc??"")||a.rank-b.rank);}
- pageCount=Math.max(1,Math.ceil(matches.length/25));page=Math.max(1,Math.min(page,pageCount));
- const from=(page-1)*25,view=matches.slice(from,from+25),frag=document.createDocumentFragment();
+ pageCount=Math.max(1,Math.ceil(matches.length/PER_PAGE));page=Math.max(1,Math.min(page,pageCount));
+ const from=(page-1)*PER_PAGE,view=matches.slice(from,from+PER_PAGE),frag=document.createDocumentFragment();
  for(const r of view){
   const tr=node("tr");tr.setAttribute("role","row");
   const address=node("td"),a=aLink(r.address,"https://mempool.space/address/"+encodeURIComponent(r.address),"addr");
@@ -105,11 +194,13 @@ function render(){
  text("page","Page "+page+" / "+pageCount);
  text("result",view.length?(from+1)+(view.length>1?"–"+(from+view.length):"")+" of "+matches.length+" address"+(matches.length===1?"":"es"):"0 addresses");
  text("bal-head","Balance ("+unit.toUpperCase()+")");
+ pageIndex(matches,s==="rank"&&!q&&!f);
 }
 function reset(){page=1;render();}
 for(const id of ["search","filter","sort"]){el(id).addEventListener(id==="search"?"input":"change",reset);}
 el("reset").addEventListener("click",()=>{el("search").value="";el("filter").value="";el("sort").value="rank";reset();el("search").focus();});
 function go(target){page=target;render();el("rank-heading").focus();el("rank-heading").scrollIntoView({block:"start"});}
+el("jump").addEventListener("change",()=>go(Number(el("jump").value)));
 el("prev").addEventListener("click",()=>go(page-1));el("next").addEventListener("click",()=>go(page+1));el("last").addEventListener("click",()=>go(pageCount));
 for(const u of ["btc","usd"]){el(u).addEventListener("click",()=>{unit=u;for(const j of ["btc","usd"])el(j).setAttribute("aria-pressed",String(u===j));render();});}
 if(location.protocol==="file:"){
