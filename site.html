@@ -8,7 +8,7 @@
 <title>Bitcoin Rich List</title>
 <style>
 
-:root{color-scheme:light;--paper:#f0ede3;--ink:#211f19;--muted:#5c574a;--line:#b5ae9f;--oxide:#9e301a;--mono:"Courier New",monospace;--sans:system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+:root{color-scheme:light;--paper:#f0ede3;--ink:#211f19;--muted:#5c574a;--line:#b5ae9f;--oxide:#9e301a;--rail:#d8cfbd;--thumb:#837765;--mono:"Courier New",monospace;--sans:system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans)}
 [hidden]{display:none!important}a{color:inherit;text-underline-offset:.2em}a:hover{color:var(--oxide)}
@@ -26,9 +26,21 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 .profile svg{display:block;width:100%;height:63px;overflow:visible}
 .profile figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:6px;font:700 .65rem/1.25 var(--mono);text-transform:uppercase;color:var(--muted)}
 .layout{display:grid;grid-template-columns:155px minmax(0,1fr);gap:clamp(16px,3vw,42px);align-items:start;margin-top:18px}
-.folio{border-top:4px solid var(--oxide);padding:8px 0 0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.folio{display:flex;flex-direction:column;border-top:4px solid var(--oxide);padding:8px 0 0;position:sticky;top:12px;max-height:calc(100vh - 24px)}
 .folio h2{font-size:.9rem;margin:0 0 2px}.folio-note{color:var(--muted);margin:0 0 10px;font-weight:400;letter-spacing:0}
-.folio-buttons{display:grid}.tab{display:grid;grid-template-columns:2.3rem 1fr;gap:5px;text-align:left;align-items:center;width:100%;padding:7px 6px;min-height:34px;border:0;border-bottom:1px solid var(--line);background:none;font:700 .81rem var(--mono)}
+.folio-buttons{display:grid;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+@media (forced-colors:none){
+ .folio-buttons{scrollbar-width:thin;scrollbar-color:var(--thumb) var(--rail)}
+ @supports selector(::-webkit-scrollbar){
+  .folio-buttons{scrollbar-width:auto;scrollbar-color:auto}
+  .folio-buttons::-webkit-scrollbar{width:9px}
+  .folio-buttons::-webkit-scrollbar-track{background:linear-gradient(var(--rail),var(--rail)) center / 1px 100% no-repeat}
+  .folio-buttons::-webkit-scrollbar-thumb{background:var(--thumb);background-clip:content-box;border-inline:2px solid transparent;border-radius:0}
+  .folio-buttons::-webkit-scrollbar-thumb:hover,.folio-buttons::-webkit-scrollbar-thumb:active{background-color:var(--oxide)}
+  .folio-buttons::-webkit-scrollbar-button{display:none}
+ }
+}
+.tab{display:grid;grid-template-columns:2.3rem 1fr;gap:5px;text-align:left;align-items:center;width:100%;padding:7px 6px;min-height:34px;border:0;border-bottom:1px solid var(--line);background:none;font:700 .81rem var(--mono)}
 .tab small{font:inherit;color:var(--muted)}.tab:hover,.tab:focus-visible{background:#e2dbca}
 .tab:focus-visible{outline-offset:-2px}.tab[aria-current=page]{background:var(--oxide);color:#fff}.tab[aria-current=page] small{color:#fff}
 .jump{display:none}.receipt{border-top:1px solid var(--ink);margin:19px 0 0;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 24px}.receipt div{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px}
@@ -65,7 +77,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:9px 14px;background:var(--ink);color:var(--paper);font:.85rem var(--mono);z-index:2}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:1060px){.layout{grid-template-columns:125px minmax(0,1fr);gap:16px}.tab{grid-template-columns:1.7rem 1fr}.action-col{width:8%}.balance-col{width:20%}.date-col{width:14%}}
-@media(max-width:850px){.layout{display:block}.folio{display:flex;position:static;max-height:none;overflow:visible;align-items:center;justify-content:space-between;gap:10px;border-top:0;border-bottom:1px solid var(--line);padding:0 0 9px;margin-bottom:13px}.folio-buttons,.folio-note{display:none}.jump{display:block;width:min(58%,180px);min-height:44px;font:700 .84rem var(--mono)}.mast{margin-top:12px}}
+@media(max-width:850px){.layout{display:block}.folio{position:static;max-height:none;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;border-top:0;border-bottom:1px solid var(--line);padding:0 0 9px;margin-bottom:13px}.folio-buttons,.folio-note{display:none}.jump{display:block;width:min(58%,180px);min-height:44px;font:700 .84rem var(--mono)}.mast{margin-top:12px}}
 @media(max-width:680px){.lintel{grid-template-columns:1fr;gap:12px;padding:16px 0 12px}.profile svg{height:42px}.subtitle{margin-top:9px}.mast{padding:6px 0}.layout{margin-top:9px}
 .tools{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr) auto;gap:6px}.field:first-child{grid-column:1/-1}.field input,.field select{font-size:16px}.field select{padding-inline:3px}.switch button{padding-inline:6px}
 .summary{font-size:.65rem}.table,.table tbody{display:block}.sort-head{display:none}.mobile-col-label{display:inline}.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -165,7 +177,14 @@ function pageIndex(matches, ranked){
   button.addEventListener("click",()=>go(i));buttons.append(button);
   const option=node("option",num+" / "+range);option.value=String(i);options.append(option);
  }
- el("folio-buttons").replaceChildren(buttons);
+ const rail=el("folio-buttons");
+ rail.replaceChildren(buttons);
+ const active=rail.querySelector('[aria-current="page"]');
+ if(active&&rail.clientHeight){
+  const outer=rail.getBoundingClientRect(),inner=active.getBoundingClientRect();
+  if(inner.top<outer.top)rail.scrollTop+=inner.top-outer.top;
+  else if(inner.bottom>outer.bottom)rail.scrollTop+=inner.bottom-outer.bottom;
+ }
  el("jump").replaceChildren(options);el("jump").value=String(page);
 }
 function toast(s){el("toast").hidden=false;text("toast",s);clearTimeout(timer);timer=setTimeout(()=>el("toast").hidden=true,2000);}
