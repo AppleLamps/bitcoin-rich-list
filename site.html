@@ -142,7 +142,7 @@ function node(tag,s,klass){const x=document.createElement(tag);if(s!==undefined)
 function aLink(text,href,cls){const a=node("a",text,cls);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
 function timeLink(value){const t=node("time",formatDay(value.utc));t.dateTime=value.utc;const a=aLink(undefined,"https://mempool.space/tx/"+value.txid);a.title=moment.format(new Date(value.utc))+" UTC · block "+whole.format(value.height);a.append(t);return a;}
 function dateText(id,utc){el(id).dateTime=utc;el(id).title=moment.format(new Date(utc))+" UTC";text(id,formatDay(utc));}
-text("block",whole.format(data.observed_tip_end));
+text("block",whole.format(data.balance_reconciliation?.balance_height??data.observed_tip_end));
 el("extra-source").hidden=!data.candidate_source_counts?.OpenBitcoin;
 text("total",whole.format(data.total_sats/1e8)+" BTC");text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
 text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / "+whole.format(data.addresses.length));text("min",whole.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");

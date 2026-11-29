@@ -44,6 +44,7 @@ def seo(title, desc, url):
         f'<title>{escape(title)}</title>',
         f'<meta name="description" content="{escape(desc)}">',
         f'<link rel="canonical" href="{escape(url)}">',
+        f'<link rel="describedby" href="{BASE}llms.txt">',
         f'<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="Bitcoin Rich List">',
         f'<meta property="og:title" content="{escape(title)}">',
@@ -52,6 +53,9 @@ def seo(title, desc, url):
         '<meta name="twitter:card" content="summary">',
     ))
 
+def snapshot_height(data):
+    return data.get('balance_reconciliation', {}).get('balance_height', data['observed_tip_end'])
+
 def dataset(data):
     count = len(data['addresses'])
     return {
@@ -59,7 +63,7 @@ def dataset(data):
         'name': f'Bitcoin Rich List: Top {count:,} Address Snapshot',
         'description': f'A dated ranking of {count:,} Bitcoin mainnet addresses by confirmed balance, with satoshi balances, latest confirmed receipts and spends, and transaction IDs.',
         'url': BASE + 'data.html', 'mainEntityOfPage': BASE + 'data.html',
-        'identifier': f"bitcoin-mainnet-address-snapshot-{data['observed_tip_end']}",
+        'identifier': f"bitcoin-mainnet-address-snapshot-{snapshot_height(data)}",
         'dateModified': data['snapshot_utc'], 'inLanguage': 'en', 'isAccessibleForFree': True,
         'keywords': ['Bitcoin', 'Bitcoin mainnet', 'Bitcoin rich list', 'address balance', 'satoshi'],
         'measurementTechnique': 'Rank confirmed UTXO balances in a candidate pool from independent rich lists; check confirmed address statistics and most recent confirmed transactions using Esplora endpoints.',
@@ -98,7 +102,7 @@ def generate(docs, data):
     count = len(rows)
     checked = data['snapshot_utc']
     never = sum(not row['ever_spent'] for row in rows)
-    summary = (f'{count:,} ranked addresses at observed block {data["observed_tip_end"]:,}. '
+    summary = (f'{count:,} ranked addresses at block {snapshot_height(data):,}. '
                f'Balance snapshot: {checked}. Activity checked through {data["activity_snapshot_utc"]}. '
                f'Total: {btc(data["total_sats"])} BTC. '
                f'No confirmed spends: {never:,} addresses. Cutoff: {btc(rows[-1]["balance_sats"])} BTC.')
@@ -152,7 +156,7 @@ def generate(docs, data):
                           f'<td class="date">{event_cell(row["last_received"])}</td>'
                           f'<td class="date">{event_cell(row["last_spent"])}</td></tr>')
         body = f"""<h1>Bitcoin Rich List: {heading}</h1>
-<p>Confirmed Bitcoin balances from the {escape(checked[:10])} snapshot at observed block {data['observed_tip_end']:,}. Activity dates are UTC.</p>
+<p>Confirmed Bitcoin balances from the {escape(checked[:10])} snapshot at block {snapshot_height(data):,}. Activity dates are UTC.</p>
 {nav}
 <div class="table-wrap" role="region" aria-label="{heading} table" tabindex="0"><table>
 <thead><tr><th scope="col">Rank</th><th scope="col">Address</th><th scope="col" class="amount">Balance (BTC)</th><th scope="col">Last received</th><th scope="col">Last spent</th></tr></thead>
