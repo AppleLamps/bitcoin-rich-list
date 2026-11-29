@@ -28,6 +28,13 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 .profile{min-width:0;margin:0;align-self:end;color:var(--oxide)}
 .profile svg{display:block;width:100%;height:63px;overflow:visible}
 .profile figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:6px;font:700 .65rem/1.25 var(--mono);text-transform:uppercase;color:var(--muted)}
+.tip-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 24px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tip-credit{margin:0;font:italic 1rem/1.3 var(--serif)}.tip-credit strong{font-style:normal}.tip-credit a{margin-inline-start:7px;font:700 .78rem var(--mono);white-space:nowrap}
+.tip-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-width:0;font:700 .76rem var(--mono)}
+.tip-label{color:var(--oxide);text-transform:uppercase;letter-spacing:.045em}
+.tip-address{font:inherit;overflow-wrap:anywhere;user-select:all}
+.tip-copy{min-height:32px;border:1px solid var(--line);background:transparent;padding:3px 8px;font:inherit}.tip-copy:hover{border-color:var(--ink);background:#e2dbca}
+@media(max-width:680px){.tip-strip{padding-block:9px;gap:1px 12px}.tip-copy{min-height:44px}}
 .layout{display:grid;grid-template-columns:155px minmax(0,1fr);gap:clamp(16px,3vw,42px);align-items:start;margin-top:18px}
 .folio{display:flex;flex-direction:column;border-top:4px solid var(--oxide);padding:8px 0 0;position:sticky;top:12px;max-height:calc(100vh - 24px)}
 .folio h2{font-size:.9rem;margin:0 0 2px}.folio-note{color:var(--muted);margin:0 0 10px;font-weight:400;letter-spacing:0}
@@ -97,6 +104,10 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 <div><p class="eyebrow">Address register&nbsp; / &nbsp;Block <span id="block">—</span></p><h1>Bitcoin Rich List</h1><p class="subtitle">The %%COUNT%% largest addresses, ranked by confirmed BTC balance.</p></div>
 <figure class="profile"><svg id="profile" viewBox="0 0 600 64" preserveAspectRatio="none" role="img" aria-label="One mark per address, ordered by balance. Height shows the logarithm of its Bitcoin balance."></svg><figcaption><span>№ 001</span><span>Balance by rank · log scale</span><span>№ %%COUNT%%</span></figcaption></figure>
 </header>
+<aside class="tip-strip" aria-label="Maintainer and Bitcoin tips">
+<p class="tip-credit">Maintained by <strong>Apple Lamps</strong> <a href="https://x.com/lamps_apple" aria-label="Apple Lamps on X">@lamps_apple</a></p>
+<div class="tip-controls"><strong class="tip-label">Tip in BTC</strong><code class="tip-address" id="tip-address">1LAMPS9ftgViHz6CwaNE4EDRcKejjdkjH3</code><button type="button" class="tip-copy" id="tip-copy" aria-label="Copy BTC tip address" hidden>Copy</button></div>
+</aside>
 <div class="layout">
 <aside class="folio" aria-labelledby="folio-heading"><div><h2 id="folio-heading">Page index</h2><p class="folio-note" id="index-note">Rank ranges</p></div>
 <nav id="folio-buttons" class="folio-buttons" aria-label="Jump to page"></nav>
@@ -196,6 +207,8 @@ async function copy(str){
  try{await navigator.clipboard.writeText(str);toast("Address copied");}
  catch{let t=node("textarea",str);t.value=str;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy")}finally{t.remove()}toast(ok?"Address copied":"Select the address to copy it");}
 }
+el("tip-copy").hidden=false;
+el("tip-copy").addEventListener("click",()=>copy(el("tip-address").textContent));
 const sortKeys={rank:"asc",address:"asc",balance:"desc",received:"desc",spent:"desc"};
 const addressOrder=new Intl.Collator("en",{sensitivity:"base"});
 function sortRows(rows,key,dir){
