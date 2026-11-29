@@ -1,5 +1,5 @@
 """Generate crawlable rank pages and agent-readable documentation from the snapshot."""
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 import json
 from xml.etree.ElementTree import Element, SubElement, indent, tostring
@@ -37,6 +37,9 @@ th{background:var(--ink);color:var(--paper)}td,th{padding:7px;border-bottom:1px 
 """
 
 def btc(sats):
+    return format((Decimal(sats) / Decimal(10**8)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP), ',.2f')
+
+def exact_btc(sats):
     return format(Decimal(sats) / Decimal(10**8), ',.8f').rstrip('0').rstrip('.')
 
 def seo(title, desc, url):
@@ -102,10 +105,11 @@ def generate(docs, data):
     count = len(rows)
     checked = data['snapshot_utc']
     never = sum(not row['ever_spent'] for row in rows)
-    summary = (f'{count:,} ranked addresses at block {snapshot_height(data):,}. '
+    def summary(format_btc):
+        return (f'{count:,} ranked addresses at block {snapshot_height(data):,}. '
                f'Balance snapshot: {checked}. Activity checked through {data["activity_snapshot_utc"]}. '
-               f'Total: {btc(data["total_sats"])} BTC. '
-               f'No confirmed spends: {never:,} addresses. Cutoff: {btc(rows[-1]["balance_sats"])} BTC.')
+               f'Total: {format_btc(data["total_sats"])} BTC. '
+               f'No confirmed spends: {never:,} addresses. Cutoff: {format_btc(rows[-1]["balance_sats"])} BTC.')
     explanation = (
         'The ranking uses confirmed balances in a union of candidate addresses; it does not enumerate the entire UTXO set. '
         'Ranks are for addresses, not people or consolidated wallets. Dates are UTC block timestamps. '
@@ -124,7 +128,7 @@ def generate(docs, data):
     source_links = ', '.join(f'<a href="{escape(data["sources"][source])}">{escape(source)}</a>'
                              for source in counts if source in data['sources'])
     body = f"""<h1>Bitcoin Rich List Dataset</h1>
-<p>{escape(summary)}</p>
+<p>{escape(summary(btc))}</p>
 <h2>Download the data</h2><ul>{exports_html}</ul>
 <h2>Browse by rank, no JavaScript required</h2><ol class="folio">{index}</ol>
 <h2 id="method">Sources and method</h2><p>{escape(explanation)}</p>
@@ -175,7 +179,7 @@ def generate(docs, data):
     guide = [
         '# Bitcoin Rich List', '',
         '> A public, dated register of Bitcoin mainnet addresses ranked by confirmed BTC balance, with on-chain receipt and spend records.', '',
-        summary, '', explanation, '',
+        summary(exact_btc), '', explanation, '',
         '## Data and documentation', '',
         f'- [Dataset, field definitions and methodology]({BASE}data.html): Start here to interpret the fields, dates, sources or scope.',
         *(f'- [{name}]({BASE}{path}): {desc}' for path, name, _, desc in EXPORTS),

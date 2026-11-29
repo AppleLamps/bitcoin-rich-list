@@ -140,7 +140,7 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 const data=JSON.parse(document.getElementById("snapshot").textContent);
 const el=id=>document.getElementById(id);
 const whole=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
-const btc=new Intl.NumberFormat("en-US",{maximumFractionDigits:8});
+const btc=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
 const compact=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2});
 const day=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
@@ -153,8 +153,8 @@ function timeLink(value){const t=node("time",formatDay(value.utc));t.dateTime=va
 function dateText(id,utc){el(id).dateTime=utc;el(id).title=moment.format(new Date(utc))+" UTC";text(id,formatDay(utc));}
 text("block",whole.format(data.balance_reconciliation?.balance_height??data.observed_tip_end));
 el("extra-source").hidden=!data.candidate_source_counts?.OpenBitcoin;
-text("total",whole.format(data.total_sats/1e8)+" BTC");text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
-text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / "+whole.format(data.addresses.length));text("min",whole.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");
+text("total",btc.format(data.total_sats/1e8)+" BTC");text("total-usd","≈ "+compact.format(data.total_sats/1e8*data.price_usd));
+text("unspent-count",whole.format(data.addresses.filter(r=>!r.ever_spent).length)+" / "+whole.format(data.addresses.length));text("min",btc.format(data.addresses.at(-1).balance_sats/1e8)+" BTC");
 dateText("stamp",data.snapshot_utc);dateText("activity-stamp",data.activity_snapshot_utc);text("price-time",moment.format(new Date(data.price_utc))+" UTC");text("candidates",whole.format(data.candidates_checked));
 const PER_PAGE=25;
 const pad=n=>String(n).padStart(3,"0");
