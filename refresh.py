@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a dated, Esplora-checked Top 3000 snapshot (standard library only)."""
+"""Build a dated, Esplora-checked Top 5000 snapshot (standard library only)."""
 import argparse
 import concurrent.futures as cf,datetime as dt,hashlib,html,json,re,urllib.request
 from activity import HOSTS,get as explorer_get,analyze
@@ -9,8 +9,8 @@ CHAIN='https://chainquery.com/lists/rich-list'
 COINLORE='https://www.coinlore.com/coin/bitcoin/richlist/100'
 SOCHAIN="https://sochain.com/btc/rich-list"
 SATOSHIBENCH="https://data.satoshibench.com/snapshots/rich-list.json"
-RANK_LIMIT=3000
-SOURCE_DEPTH=3300
+RANK_LIMIT=5000
+SOURCE_DEPTH=5500
 SOCHAIN_DEPTH=1000
 PRICE_URL='https://api.coinbase.com/v2/prices/BTC-USD/spot'
 ADDR=r'(?:bc1[ac-hj-np-z02-9]{25,60}|[13][1-9A-HJ-NP-Za-km-z]{25,34})'
