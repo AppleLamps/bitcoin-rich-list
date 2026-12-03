@@ -6,7 +6,8 @@ root=Path(__file__).resolve().parent
 docs=root/'docs'
 data=json.loads((docs/'snapshot.json').read_text())
 from refresh import RANK_LIMIT
-from discover import BASE, generate, seo, structured
+from discover import BASE, CHUNK, btc, event_cell, generate, seo, structured
+from html import escape as _esc
 rows=data['addresses'];count=len(rows);assert count==RANK_LIMIT and data['schema_version']==2
 assert [r['rank'] for r in rows]==list(range(1,count+1))
 assert len({r['address'] for r in rows})==count
@@ -37,7 +38,22 @@ w=csv.DictWriter(buf,fieldnames=list(items[0]),lineterminator='\n');w.writeheade
 snap=lambda x:json.dumps(x,separators=(',',':')).replace('<','\\u003c')
 metadata=seo(f'Bitcoin Rich List: Top {count:,} Bitcoin Addresses',
              f'Explore the top {count:,} Bitcoin addresses by confirmed BTC balance. Search the rankings, compare last received and spent dates, and download the data.', BASE)
-page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data))
+def rankindex(data):
+ rows=data['addresses'];total=len(rows)
+ chunks=[(f'ranks-{i+1}-{min(i+CHUNK,total)}.html',rows[i:i+CHUNK]) for i in range(0,total,CHUNK)]
+ links=''.join(f'<li><a href="{p}">Ranks {part[0]["rank"]:,}–{part[-1]["rank"]:,}</a></li>' for p,part in chunks)
+ top=[]
+ for r in rows[:25]:
+  addr=_esc(r['address'])
+  attr=' · '.join(x for x in (r['address_type'],r['label']) if x)
+  top.append(f'<tr><th scope="row">{r["rank"]:,}</th><td><a href="https://mempool.space/address/{addr}">{addr}</a><br>{_esc(attr)}</td><td>{btc(r["balance_sats"])} BTC</td><td>{event_cell(r["last_received"])}</td><td>{event_cell(r["last_spent"])}</td></tr>')
+ return ('<section aria-labelledby="rank-index-heading"><h2 id="rank-index-heading">Browse the full list by rank</h2>'
+ '<p>Every address on the list is also published as static pages that need no JavaScript. '
+ f'<a href="data.html">Dataset, field definitions and methodology</a>.</p><ol>{links}</ol>'
+ '<h2>Top 25 Bitcoin addresses</h2><table><thead><tr><th scope="col">Rank</th><th scope="col">Address</th>'
+ '<th scope="col">Balance</th><th scope="col">Last received</th><th scope="col">Last spent</th></tr></thead>'
+ f'<tbody>{"".join(top)}</tbody></table></section>')
+page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data)).replace('%%RANKINDEX%%',rankindex(data))
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)
 generate(docs,data)

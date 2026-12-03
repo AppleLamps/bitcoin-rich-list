@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://applelamps.github.io/bitcoin-rich-list/sitemap.xml
