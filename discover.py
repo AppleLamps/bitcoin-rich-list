@@ -11,6 +11,7 @@ EXPORTS = (
     ('snapshot.json', 'Full JSON snapshot', 'application/json', 'Every address and all snapshot, source and verification metadata.'),
     ('bitcoin-rich-list.csv', 'Full CSV export', 'text/csv', 'All rows and exact satoshi balances in a flat table.'),
     ('llms-full.txt', 'Full plain-text register', 'text/plain', 'All ranks with balances, latest confirmed activity and transaction IDs; no JavaScript required.'),
+    ('bitcoin-rich-list.md', 'Full Markdown register', 'text/markdown', 'The complete register as one Markdown document: methodology, field definitions and all ranks in a Markdown table; no JavaScript required.'),
 )
 FIELDS = [
     ('rank', 'Position in the snapshot. Highest balance first; equal balances use the address string in ascending order.'),
@@ -203,6 +204,28 @@ def generate(docs, data):
                                str(row['ever_spent']).lower(), *event_columns(row['last_received']),
                                *event_columns(row['last_spent']), row['address_type'], clean(row['label'])]))
     (docs/'llms-full.txt').write_text('\n'.join(full) + '\n', encoding='utf-8')
+    md = [
+        '# Bitcoin Rich List: Top {:,} Bitcoin Addresses'.format(count), '',
+        '> A public, dated register of Bitcoin mainnet addresses ranked by confirmed BTC balance, with on-chain receipt and spend records. '
+        'This Markdown file is regenerated from the same snapshot as the website on every update, so agents and LLMs can read the complete register without JavaScript.', '',
+        summary(exact_btc), '', '## Sources and method', '', explanation, '',
+        f'{data["candidates_checked"]:,} candidates checked. See the [dataset page]({BASE}data.html) for provider URLs, exact timestamps and per-address provenance in the JSON snapshot.', '',
+        '## Field definitions', '',
+        *(f'- **{name}**: {desc}' for name, desc in FIELDS), '',
+        '## Complete register', '',
+        '| Rank | Address | Balance (BTC) | Balance (sats) | Ever spent | Last received (UTC) | Last received txid | Last spent (UTC) | Last spent txid | Type | Label |',
+        '|---:|---|---:|---:|:---|:---|:---|:---|:---|:---|:---|',
+    ]
+    for row in rows:
+        def md_event(e):
+            return (e['utc'], e['txid']) if e else ('', '')
+        r_utc, r_tx = md_event(row['last_received'])
+        s_utc, s_tx = md_event(row['last_spent'])
+        md.append('| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |'.format(
+            row['rank'], row['address'], exact_btc(row['balance_sats']), row['balance_sats'],
+            str(row['ever_spent']).lower(), r_utc, r_tx, s_utc, s_tx,
+            row['address_type'] or '', (row['label'] or '').replace('|', '/')))
+    (docs/'bitcoin-rich-list.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
     sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     # Omit lastmod rather than claim the snapshot timestamp records all page edits.
     for path in ['', 'data.html', *(path for path, _ in chunks)]:

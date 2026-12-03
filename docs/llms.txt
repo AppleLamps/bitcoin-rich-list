@@ -12,6 +12,7 @@ The ranking uses confirmed balances in a union of candidate addresses; it does n
 - [Full JSON snapshot](https://applelamps.github.io/bitcoin-rich-list/snapshot.json): Every address and all snapshot, source and verification metadata.
 - [Full CSV export](https://applelamps.github.io/bitcoin-rich-list/bitcoin-rich-list.csv): All rows and exact satoshi balances in a flat table.
 - [Full plain-text register](https://applelamps.github.io/bitcoin-rich-list/llms-full.txt): All ranks with balances, latest confirmed activity and transaction IDs; no JavaScript required.
+- [Full Markdown register](https://applelamps.github.io/bitcoin-rich-list/bitcoin-rich-list.md): The complete register as one Markdown document: methodology, field definitions and all ranks in a Markdown table; no JavaScript required.
 - [Interactive Bitcoin Rich List](https://applelamps.github.io/bitcoin-rich-list/): Search, sort or filter the ranked addresses.
 
 ## Rank ranges
