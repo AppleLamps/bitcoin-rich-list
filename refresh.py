@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a dated, Esplora-checked Top 10000 snapshot (standard library only)."""
+"""Build a dated, Esplora-checked Top 12500 snapshot (standard library only)."""
 import argparse
 import concurrent.futures as cf,datetime as dt,hashlib,html,json,re,urllib.request
 from activity import HOSTS,get as explorer_get,analyze
@@ -9,7 +9,7 @@ CHAIN='https://chainquery.com/lists/rich-list'
 COINLORE='https://www.coinlore.com/coin/bitcoin/richlist/100'
 SOCHAIN="https://sochain.com/btc/rich-list"
 SATOSHIBENCH="https://data.satoshibench.com/snapshots/rich-list.json"
-RANK_LIMIT=10000
+RANK_LIMIT=12500
 SOURCE_DEPTH=10000
 SOCHAIN_DEPTH=1000
 PRICE_URL='https://api.coinbase.com/v2/prices/BTC-USD/spot'
@@ -63,7 +63,7 @@ def main():
  warm={}
  if args.warm_activity:
   warm={r['address']:r for r in json.loads(args.warm_activity.read_text())['addresses']}
-  if len(warm)!=RANK_LIMIT or not all(re.fullmatch(ADDR,a) for a in warm):raise RuntimeError("Invalid warm candidate snapshot")
+  if len(warm)<RANK_LIMIT or not all(re.fullmatch(ADDR,a) for a in warm):raise RuntimeError("Invalid warm candidate snapshot")
   args.activity_cache.mkdir(exist_ok=True,parents=True)
  old=json.loads(args.previous.read_text()) if args.previous else None
  previous={r['address']:r for r in old['addresses']} if old else {}
@@ -117,7 +117,7 @@ def main():
  rows=rows[:RANK_LIMIT]
  if len(rows)!=RANK_LIMIT or rows[-1]['balance_sats']<=0:raise RuntimeError('Invalid ranking')
  rows=[dict(rank=i,**r) for i,r in enumerate(rows,1)]
- snapshot={'schema_version':1,'snapshot_utc':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'started_utc':started,'observed_tip_start':tip_start,'observed_tip_end':tip_end,'candidates_checked':len(candidates),'candidate_source_counts':{'ChainQuery':len(labels),'CoinLore':len(extra),'SoChain':len(soc),'SatoshiBench':len(bench),**({'OpenBitcoin':len(warm)} if warm else {})},'sochain_blank_address_rows_excluded':skipped_sochain,'satoshibench_candidate_height':sat['height'],'total_sats':sum(r['balance_sats'] for r in rows),'price_usd':price,'price_utc':price_utc,'price_source':'Coinbase spot','sources':{'ChainQuery':CHAIN,'CoinLore':COINLORE,'SoChain':SOCHAIN,**{f'SoChain page {n}':SOCHAIN+f'?page={n}' for n in range(2,SOCHAIN_DEPTH//100+1)},'SatoshiBench':SATOSHIBENCH,**({'OpenBitcoin':'https://openbitcoin.com/rich-list'} if warm else {}),'Mempool.space':'https://mempool.space/docs/api/rest','Blockstream':'https://github.com/Blockstream/esplora/blob/master/API.md','BTCScan':'https://btcscan.org/','Emzy Esplora':'https://mempool.emzy.de/api/','Bitaroo Esplora':'https://mempool.bitaroo.net/api/','Coinbase spot':PRICE_URL},'addresses':rows}
+ snapshot={'schema_version':1,'snapshot_utc':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'started_utc':started,'observed_tip_start':tip_start,'observed_tip_end':tip_end,'candidates_checked':len(candidates),'candidate_source_counts':{'ChainQuery':len(labels),'CoinLore':len(extra),'SoChain':len(soc),'SatoshiBench':len(bench),**({'Supplied candidate file':len(warm)} if warm else {})},'sochain_blank_address_rows_excluded':skipped_sochain,'satoshibench_candidate_height':sat['height'],'total_sats':sum(r['balance_sats'] for r in rows),'price_usd':price,'price_utc':price_utc,'price_source':'Coinbase spot','sources':{'ChainQuery':CHAIN,'CoinLore':COINLORE,'SoChain':SOCHAIN,**{f'SoChain page {n}':SOCHAIN+f'?page={n}' for n in range(2,SOCHAIN_DEPTH//100+1)},'SatoshiBench':SATOSHIBENCH,'Mempool.space':'https://mempool.space/docs/api/rest','Blockstream':'https://github.com/Blockstream/esplora/blob/master/API.md','BTCScan':'https://btcscan.org/','Emzy Esplora':'https://mempool.emzy.de/api/','Bitaroo Esplora':'https://mempool.bitaroo.net/api/','Coinbase spot':PRICE_URL},'addresses':rows}
  out=args.out_dir;out.mkdir(parents=True,exist_ok=True)
  (out/'snapshot.json').write_text(json.dumps(snapshot,indent=2)+'\n')
  print(f'Verified {len(candidates)} candidates at tips {tip_start}–{tip_end}. Ranked {RANK_LIMIT} addresses, {snapshot["total_sats"] / 1e8:,.8f} BTC.')

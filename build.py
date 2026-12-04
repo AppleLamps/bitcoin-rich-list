@@ -53,7 +53,9 @@ def rankindex(data):
  '<h2>Top 25 Bitcoin addresses</h2><div class="rank-preview-table" tabindex="0" role="region" aria-label="Top 25 Bitcoin addresses"><table><thead><tr><th scope="col">Rank</th><th scope="col">Address</th>'
  '<th scope="col">Balance</th><th scope="col">Last received</th><th scope="col">Last spent</th></tr></thead>'
  f'<tbody>{"".join(top)}</tbody></table></div></details>')
-page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data)).replace('%%RANKINDEX%%',rankindex(data)).replace('%%HEIGHT%%',f'{snapshot_height(data):,}').replace('%%TOTAL%%',btc(data['total_sats'])+' BTC').replace('%%UNSPENT%%',f'{sum(not r["ever_spent"] for r in rows):,}').replace('%%MIN%%',btc(rows[-1]['balance_sats'])+' BTC')
+src_links=', '.join(f'<a href="{_esc(data["sources"][source], quote=True)}">{_esc(source)}</a>' for source in data['candidate_source_counts'] if source in data['sources'])
+method_sources='Candidate sources: '+src_links+'.' if src_links else ''
+page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data)).replace('%%RANKINDEX%%',rankindex(data)).replace('%%CANDIDATES%%',f'{data["candidates_checked"]:,}').replace('%%METHOD_SOURCES%%',method_sources).replace('%%HEIGHT%%',f'{snapshot_height(data):,}').replace('%%TOTAL%%',btc(data['total_sats'])+' BTC').replace('%%UNSPENT%%',f'{sum(not r["ever_spent"] for r in rows):,}').replace('%%MIN%%',btc(rows[-1]['balance_sats'])+' BTC')
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)
 generate(docs,data)
