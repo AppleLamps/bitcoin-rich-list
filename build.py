@@ -50,9 +50,9 @@ def rankindex(data):
  return ('<section aria-labelledby="rank-index-heading"><h2 id="rank-index-heading">Browse the full list by rank</h2>'
  '<p>Every address on the list is also published as static pages that need no JavaScript. '
  f'<a href="data.html">Dataset, field definitions and methodology</a>.</p><ol>{links}</ol>'
- '<h2>Top 25 Bitcoin addresses</h2><table><thead><tr><th scope="col">Rank</th><th scope="col">Address</th>'
+ '<h2>Top 25 Bitcoin addresses</h2><div class="rank-preview-table" tabindex="0" role="region" aria-label="Top 25 Bitcoin addresses"><table><thead><tr><th scope="col">Rank</th><th scope="col">Address</th>'
  '<th scope="col">Balance</th><th scope="col">Last received</th><th scope="col">Last spent</th></tr></thead>'
- f'<tbody>{"".join(top)}</tbody></table></section>')
+ f'<tbody>{"".join(top)}</tbody></table></div></section>')
 page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data)).replace('%%RANKINDEX%%',rankindex(data))
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)

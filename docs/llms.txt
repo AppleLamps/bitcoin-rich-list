@@ -2,7 +2,7 @@
 
 > A public, dated register of Bitcoin mainnet addresses ranked by confirmed BTC balance, with on-chain receipt and spend records.
 
-6,500 ranked addresses at block 978,022. Balance snapshot: 2026-11-29T04:09:59.482Z. Activity checked through 2026-11-29T04:31:45+00:00. Total: 9,810,170.61459042 BTC. No confirmed spends: 4,939 addresses. Cutoff: 324.76195531 BTC.
+7,500 ranked addresses at block 978,677. Balance snapshot: 2026-12-04T00:00:55.145Z. Activity checked through 2026-12-04T00:30:30+00:00. Total: 10,150,346.7421163 BTC. No confirmed spends: 5,845 addresses. Cutoff: 300.00000877 BTC.
 
 The ranking uses confirmed balances in a union of candidate addresses; it does not enumerate the entire UTXO set. Ranks are for addresses, not people or consolidated wallets. Dates are UTC block timestamps. “Last received” is the latest confirmed transaction paying the address. “Last spent” is the latest confirmed transaction spending an output paid to the address. Unconfirmed transactions are excluded. A null spend date in the JSON does not imply lost coins. USD display uses a separately timestamped BTC/USD Coinbase quote; satoshis are the primary values.
 
@@ -82,6 +82,16 @@ The ranking uses confirmed balances in a union of candidate addresses; it does n
 - [Ranks 6,201–6,300](https://applelamps.github.io/bitcoin-rich-list/ranks-6201-6300.html): Read only this slice of the register, with balances and linked activity.
 - [Ranks 6,301–6,400](https://applelamps.github.io/bitcoin-rich-list/ranks-6301-6400.html): Read only this slice of the register, with balances and linked activity.
 - [Ranks 6,401–6,500](https://applelamps.github.io/bitcoin-rich-list/ranks-6401-6500.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 6,501–6,600](https://applelamps.github.io/bitcoin-rich-list/ranks-6501-6600.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 6,601–6,700](https://applelamps.github.io/bitcoin-rich-list/ranks-6601-6700.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 6,701–6,800](https://applelamps.github.io/bitcoin-rich-list/ranks-6701-6800.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 6,801–6,900](https://applelamps.github.io/bitcoin-rich-list/ranks-6801-6900.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 6,901–7,000](https://applelamps.github.io/bitcoin-rich-list/ranks-6901-7000.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 7,001–7,100](https://applelamps.github.io/bitcoin-rich-list/ranks-7001-7100.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 7,101–7,200](https://applelamps.github.io/bitcoin-rich-list/ranks-7101-7200.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 7,201–7,300](https://applelamps.github.io/bitcoin-rich-list/ranks-7201-7300.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 7,301–7,400](https://applelamps.github.io/bitcoin-rich-list/ranks-7301-7400.html): Read only this slice of the register, with balances and linked activity.
+- [Ranks 7,401–7,500](https://applelamps.github.io/bitcoin-rich-list/ranks-7401-7500.html): Read only this slice of the register, with balances and linked activity.
 
 ## Optional
 

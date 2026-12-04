@@ -1,6 +1,6 @@
 # Bitcoin Rich List
 
-A searchable ledger of 6,500 Bitcoin addresses with confirmed balances, spend history, and direct transaction links. Rankings are by address, not by person or consolidated wallet.
+A searchable ledger of 7,500 Bitcoin addresses with confirmed balances, spend history, and direct transaction links. Rankings are by address, not by person or consolidated wallet.
 
 ## Use the site
 
@@ -18,7 +18,8 @@ python3 activity.py
 python3 build.py
 ```
 
-- `refresh.py` unions candidates from ChainQuery, CoinLore, the first 1,000 SoChain ranks, the first 7,000 SatoshiBench UTXO snapshot ranks, and (when supplied) the first 6,500 OpenBitcoin ranks. It recomputes address balances from Esplora endpoints and records the observation window. It does not enumerate all Bitcoin UTXOs. The 6,500-address publication also checked the first 7,000 OpenBitcoin ranks and rolled prior balances forward using the full confirmed block inputs and outputs from two Bitcoin Core providers. The published JSON records the pinned block and verification window.
+- `refresh.py` unions candidates from ChainQuery, CoinLore, the first 1,000 SoChain ranks, the first 8,000 SatoshiBench UTXO snapshot ranks, and (when supplied) 7,500 OpenBitcoin candidates. It recomputes address balances from Esplora endpoints and records the observation window. It does not enumerate all Bitcoin UTXOs.
+- The published 7,500-address snapshot uses a block-pinned reference from OpenBitcoin, checks candidates from SatoshiBench and the previous edition, and verifies new and changed entries against confirmed Esplora balances and history. The JSON records the block hash, per-row provenance, and verification dates. Older activity records are retained where the balance and indexed activity checks support reuse.
 - `activity.py` checks the ranked addresses' confirmed output counts and scans newest-first confirmed histories until it has found the most recent receipt and spend. An address with no confirmed spent output is labeled “Never spent”. A receipt and a spend can come from the same transaction. Timestamps are from the associated blocks, in UTC.
 - For an activity-only refresh, use `python3 activity.py /tmp/rich-list-activity-YYYY-MM-DD` with a new cache directory and run `build.py`. Reuse the same directory only to resume the same check. The ranking balance snapshot and activity check are separately timestamped.
 - For a ranking refresh, you can pass `--previous /path/to/previous-snapshot.json` to `activity.py` to reuse prior, sufficiently confirmed receipt/spend records only when the corresponding cumulative output count is unchanged. Copy the previous snapshot before running `refresh.py`.
