@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parent
 docs=root/'docs'
 data=json.loads((docs/'snapshot.json').read_text())
 from refresh import RANK_LIMIT
-from discover import BASE, CHUNK, btc, event_cell, generate, seo, structured
+from discover import BASE, CHUNK, btc, event_cell, generate, seo, snapshot_height, structured
 from html import escape as _esc
 rows=data['addresses'];count=len(rows);assert count==RANK_LIMIT and data['schema_version']==2
 assert [r['rank'] for r in rows]==list(range(1,count+1))
@@ -47,13 +47,13 @@ def rankindex(data):
   addr=_esc(r['address'])
   attr=' · '.join(x for x in (r['address_type'],r['label']) if x)
   top.append(f'<tr><th scope="row">{r["rank"]:,}</th><td><a href="https://mempool.space/address/{addr}">{addr}</a><br>{_esc(attr)}</td><td>{btc(r["balance_sats"])} BTC</td><td>{event_cell(r["last_received"])}</td><td>{event_cell(r["last_spent"])}</td></tr>')
- return ('<section aria-labelledby="rank-index-heading"><h2 id="rank-index-heading">Browse the full list by rank</h2>'
+ return ('<details class="rank-directory"><summary>Static rank index and top 25</summary><h2 id="rank-index-heading">Browse the full list by rank</h2>'
  '<p>Every address on the list is also published as static pages that need no JavaScript. '
  f'<a href="data.html">Dataset, field definitions and methodology</a>.</p><ol>{links}</ol>'
  '<h2>Top 25 Bitcoin addresses</h2><div class="rank-preview-table" tabindex="0" role="region" aria-label="Top 25 Bitcoin addresses"><table><thead><tr><th scope="col">Rank</th><th scope="col">Address</th>'
  '<th scope="col">Balance</th><th scope="col">Last received</th><th scope="col">Last spent</th></tr></thead>'
- f'<tbody>{"".join(top)}</tbody></table></div></section>')
-page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data)).replace('%%RANKINDEX%%',rankindex(data))
+ f'<tbody>{"".join(top)}</tbody></table></div></details>')
+page=(root/'site.html').read_text().replace('%%COUNT%%',f'{count:,}').replace('%%CSV_FIELDS%%',snap(list(items[0]))).replace('%%DATA%%',snap(data)).replace('%%SEO%%',metadata).replace('%%DATASET%%',structured(data)).replace('%%RANKINDEX%%',rankindex(data)).replace('%%HEIGHT%%',f'{snapshot_height(data):,}').replace('%%TOTAL%%',btc(data['total_sats'])+' BTC').replace('%%UNSPENT%%',f'{sum(not r["ever_spent"] for r in rows):,}').replace('%%MIN%%',btc(rows[-1]['balance_sats'])+' BTC')
 (docs/'bitcoin-rich-list.csv').write_bytes(buf.getvalue().encode())
 (docs/'index.html').write_text(page)
 generate(docs,data)

@@ -1,9 +1,45 @@
-:root{color-scheme:light;--paper:#f0ede3;--ink:#211f19;--line:#b5ae9f;--oxide:#9e301a}
-*{box-sizing:border-box}body{margin:20px auto 40px;padding-inline:clamp(14px,4vw,48px);max-width:1240px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-a{color:inherit;text-underline-offset:.2em}a:hover{color:var(--oxide)}:focus-visible{outline:2px solid var(--oxide);outline-offset:3px}
-nav,footer{display:flex;flex-wrap:wrap;gap:8px 20px;font:700 .82rem 'Courier New',monospace;padding:11px 0}nav{border-top:6px solid var(--ink);border-bottom:1px solid var(--ink)}footer{margin-top:22px;border-top:1px solid var(--ink)}
-h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.1rem,6vw,3.75rem);letter-spacing:-.045em;margin:.45em 0 .25em}h2{margin-top:1.3em}
-p,dd{max-width:78ch}dt{font-weight:700;margin-top:10px}dd{margin-inline-start:0}.folio{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 15px;list-style:none;padding:0}
-.folio li{padding:8px 0;border-bottom:1px solid var(--line);font:.89rem 'Courier New',monospace}
-.table-wrap{overflow-x:auto;border-block:1px solid var(--line)}table{width:100%;border-collapse:collapse;text-align:left;font-size:.85rem;min-width:530px}
-th{background:var(--ink);color:var(--paper)}td,th{padding:7px;border-bottom:1px solid var(--line)}tbody th{background:transparent;color:var(--oxide)}.address{font-weight:700;overflow-wrap:anywhere}.amount,.date{white-space:nowrap}.amount{text-align:right}
+:root{color-scheme:light;--paper:#f3eee2;--page:#faf6eb;--ink:#231f19;--dark:#2b251d;--muted:#625a4d;--line:#c7bba7;--oxide:#872c20;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:17px auto 40px;padding-inline:clamp(14px,3.5vw,56px);max-width:1480px;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.19em}
+a:hover{color:var(--oxide)}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:3px}
+nav,footer{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:5px 19px;font:700 .75rem var(--mono);padding:7px 0;text-transform:uppercase;letter-spacing:.04em}
+nav{border-top:5px solid var(--oxide);border-bottom:1px solid var(--ink)}
+main nav{border-top:1px solid var(--line)}
+nav a,footer a{display:inline-flex;align-items:center;min-height:34px}
+footer{margin-top:22px;border-top:1px solid var(--line);color:var(--muted)}
+h1,h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;line-height:1.08}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.055em;margin:.37em 0 .2em}
+h2{margin-top:1.25em}
+p,dd{max-width:76ch}
+dt{font-weight:750;color:var(--oxide);margin-top:10px}
+dd{margin-inline-start:0}
+.folio{display:grid;grid-template-columns:repeat(auto-fit,minmax(141px,1fr));gap:0 14px;list-style:none;padding:0}
+.folio li{padding:7px 0;border-bottom:1px solid var(--line);font:.87rem var(--mono)}
+.table-wrap{overflow:auto;border-block:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem;min-width:535px}
+td,th{padding:8px;border-bottom:1px solid var(--line)}
+thead th{background:var(--dark);color:var(--page);text-transform:uppercase;font:700 .73rem var(--mono)}
+tbody tr:nth-child(odd){background:var(--page)}
+tbody tr:focus-within,tbody tr:hover{background:#e7decc}
+tbody th{background:transparent;color:var(--oxide)}
+.address{font:700 .83rem var(--mono);overflow-wrap:anywhere;text-decoration-color:#a18d74}
+.amount,.date{white-space:nowrap}.amount{text-align:right;font:700 .85rem var(--mono)}
+@media(max-width:630px){
+ body{margin-top:10px}
+ .table-wrap{overflow:visible;border-top:3px solid var(--dark)}
+ table{min-width:0;display:block}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ tbody{display:block}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:7px 6px;border-bottom:1px solid var(--line);gap:4px 8px}
+ td,th{border:0;min-width:0;padding:0}
+ tbody th{grid-column:1;grid-row:1}
+ td:nth-child(2){grid-column:1/-1;grid-row:2}
+ .amount{grid-column:2;grid-row:1}
+ .date{font-size:.75rem}
+ .date:last-child{text-align:right}
+ .date::before{display:block;font:700 .62rem var(--mono);text-transform:uppercase;color:var(--muted)}
+ .date:nth-child(4)::before{content:"Last received"}
+ .date:nth-child(5)::before{content:"Last spent"}
+}
